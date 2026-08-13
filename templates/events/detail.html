@@ -66,25 +66,31 @@
                                 </div>
 
                                 {% if not item.is_sold_out %}
-                                    <form method="post" action="{% url 'reserve_tickets' item.tier.id %}" class="mt-3">
-                                        {% csrf_token %}
-                                        <div class="row g-2">
-                                            <div class="col-5">
-                                                <select name="quantity" class="form-select bg-dark text-light border-secondary">
-                                                    {% for i in "12345"|make_list %}
-                                                        {% if forloop.counter <= item.available %}
-                                                            <option value="{{ forloop.counter }}">{{ forloop.counter }} Ticket{% if forloop.counter > 1 %}s{% endif %}</option>
-                                                        {% endif %}
-                                                    {% endfor %}
-                                                </select>
-                                            </div>
-                                            <div class="col-7">
-                                                <button type="submit" class="btn btn-gradient w-100 fw-semibold">
-                                                    Reserve (10m Hold)
-                                                </button>
-                                            </div>
+                                    {% if user.is_authenticated and user.is_organizer and not user.is_superuser %}
+                                        <div class="mt-3 p-2 rounded bg-dark border border-secondary text-secondary small text-center">
+                                            <i class="bi bi-info-circle me-1"></i> Log in as an Attendee to reserve tickets
                                         </div>
-                                    </form>
+                                    {% else %}
+                                        <form method="post" action="{% url 'reserve_tickets' item.tier.id %}" class="mt-3">
+                                            {% csrf_token %}
+                                            <div class="row g-2">
+                                                <div class="col-5">
+                                                    <select name="quantity" class="form-select bg-dark text-light border-secondary">
+                                                        {% for i in "12345"|make_list %}
+                                                            {% if forloop.counter <= item.available %}
+                                                                <option value="{{ forloop.counter }}">{{ forloop.counter }} Ticket{% if forloop.counter > 1 %}s{% endif %}</option>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                <div class="col-7">
+                                                    <button type="submit" class="btn btn-gradient w-100 fw-semibold">
+                                                        Reserve (10m Hold)
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    {% endif %}
                                 {% endif %}
                             </div>
                         {% endfor %}

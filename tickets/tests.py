@@ -149,3 +149,18 @@ class ShowUpTicketingTests(TestCase):
         updated_ticket = Ticket.objects.get(pk=ticket.id)
         self.assertEqual(updated_ticket.status, Ticket.Status.PAID)
         self.assertIsNotNone(updated_ticket.paid_at)
+
+    def test_organizer_cannot_reserve_tickets(self):
+        """Test that Organizers are blocked from reserving tickets via view."""
+        tier = TicketType.objects.create(
+            event=self.event,
+            name='Test Pass',
+            price=50.00,
+            quantity=5
+        )
+        self.client.force_login(self.organizer)
+        response = self.client.post(f'/reserve/{tier.id}/', {'quantity': 1})
+        
+        # Should redirect back to event detail with error message
+        self.assertRedirects(response, f'/events/{self.event.id}/')
+        self.assertEqual(Ticket.objects.count(), 0)

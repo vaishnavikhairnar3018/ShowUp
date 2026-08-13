@@ -106,6 +106,11 @@ def reserve_tickets_view(request, tier_id):
         return redirect('event_list')
         
     ticket_type = get_object_or_404(TicketType.objects.select_related('event'), pk=tier_id)
+    
+    if request.user.is_organizer and not request.user.is_superuser:
+        messages.error(request, "Event Organizers cannot book tickets. Please log in with an Attendee account.")
+        return redirect('event_detail', event_id=ticket_type.event.id)
+
     try:
         quantity = int(request.POST.get('quantity', 1))
         if quantity < 1:
