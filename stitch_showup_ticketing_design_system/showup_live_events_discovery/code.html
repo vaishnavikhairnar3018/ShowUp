@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShowUp - Concert-Grade Ticketing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Montserrat:wght@700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#5e3f3e",
+                        "tertiary-fixed": "#88f5e3",
+                        "on-primary-fixed-variant": "#920021",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-tertiary": "#003731",
+                        "primary-fixed": "#ffdad9",
+                        "outline": "#ae8787",
+                        "secondary": "#bdc2ff",
+                        "secondary-fixed": "#e0e0ff",
+                        "surface-variant": "#313540",
+                        "on-surface": "#dfe2f1",
+                        "inverse-primary": "#bf002e",
+                        "on-primary": "#680014",
+                        "tertiary-container": "#27a192",
+                        "text-primary": "#F8FAFC",
+                        "surface-glass": "#1E293B",
+                        "error-container": "#93000a",
+                        "surface-tint": "#ffb3b3",
+                        "surface-container-lowest": "#0a0e18",
+                        "primary-fixed-dim": "#ffb3b3",
+                        "tertiary-fixed-dim": "#6ad9c8",
+                        "surface-container-high": "#262a35",
+                        "text-secondary": "#94A3B8",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#5b0011",
+                        "primary-container": "#ff525f",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "surface-bright": "#353944",
+                        "on-secondary-fixed": "#000767",
+                        "warning-glow": "#F59E0B",
+                        "inverse-surface": "#dfe2f1",
+                        "surface-container-low": "#171b26",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#313540",
+                        "on-tertiary-container": "#00302a",
+                        "background": "#0f131d",
+                        "on-primary-fixed": "#400009",
+                        "on-tertiary-fixed": "#00201c",
+                        "inverse-on-surface": "#2c303b",
+                        "surface-dim": "#0f131d",
+                        "tertiary": "#6ad9c8",
+                        "primary": "#ffb3b3",
+                        "on-background": "#dfe2f1",
+                        "on-secondary": "#131e8c",
+                        "surface": "#0f131d",
+                        "secondary-container": "#2f3aa3",
+                        "surface-container": "#1c1f2a",
+                        "on-surface-variant": "#e8bcbb",
+                        "success-glow": "#22C55E",
+                        "neon-crimson": "#FF1744",
+                        "electric-violet": "#8A2BE2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "element-gap": "16px",
+                        "section-gap": "80px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-section": ["Montserrat", "sans-serif"],
+                        "display-hero-mobile": ["Montserrat", "sans-serif"],
+                        "label-numeric": ["JetBrains Mono", "monospace"],
+                        "label-micro": ["Inter", "sans-serif"],
+                        "display-hero": ["Montserrat", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-section": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-hero-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "label-numeric": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-micro": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-hero": ["84px", { "lineHeight": "90px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    },
+                    "backgroundImage": {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Styles for text outlines and animations */
+        .text-outline {
+            -webkit-text-stroke: 2px #ffb3b3;
+            color: transparent;
+        }
+        .text-outline:hover {
+            color: #ffb3b3;
+            transition: color 0.3s ease;
+        }
+        .ribbon-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .spotlight-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,23,68,0.15) 0%, rgba(15,19,29,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary font-body-md overflow-x-hidden relative min-h-screen">
+<!-- Global Spotlight Glows -->
+<div class="spotlight-glow -top-[400px] -left-[400px]"></div>
+<div class="spotlight-glow top-[20%] -right-[300px]"></div>
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-gutter py-4 w-full max-w-container-max mx-auto bg-surface-glass/80 backdrop-blur-xl border-b border-white/10 shadow-xl">
+<!-- Logo -->
+<div class="font-display-hero text-2xl tracking-tighter bg-gradient-to-r from-neon-crimson to-electric-violet bg-clip-text text-transparent">
+            SHOWUP
+        </div>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-medium font-label-micro text-label-micro hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#">EVENTS</a>
+<a class="text-on-surface-variant font-medium font-label-micro text-label-micro hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#">MY TICKETS</a>
+<a class="text-on-surface-variant font-medium font-label-micro text-label-micro hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#">ORGANIZE</a>
+<a class="text-on-surface-variant font-medium font-label-micro text-label-micro hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#">SHOP</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-2">
+<span class="text-text-secondary font-label-micro text-label-micro">ATTENDEE</span>
+<span class="text-text-secondary font-label-micro text-label-micro px-2">|</span>
+<a class="text-on-surface-variant font-medium font-label-micro text-label-micro hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#">ORGANIZER</a>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center py-3 px-6 bg-surface-container/90 backdrop-blur-lg border-t border-white/5 shadow-[0_-10px_20px_rgba(0,0,0,0.5)] rounded-t-xl">
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all hover:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">local_activity</span>
+<span class="font-label-micro text-label-micro">Feed</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all hover:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-micro text-label-micro">Tickets</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all hover:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-micro text-label-micro">Wallet</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all hover:scale-110 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-micro text-label-micro">Account</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pb-32">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[80vh] flex flex-col items-center justify-center overflow-hidden pt-12 pb-24">
+<!-- Duotone Background Image -->
+<div class="absolute inset-0 z-0 opacity-40 mix-blend-luminosity" data-alt="A massive, energetic concert crowd bathed in intense red and black duotone stage lighting, hands raised in anticipation. The atmosphere is highly charged, mimicking a stadium rock or EDM show. High contrast, gritty yet professional visual style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfEAdRU2WFW4UA1cfRJbOqVaTi4vmYRCMf8-sXFR6MeZb32EPllcw0jBxhti4IHnGE2IwnbBEuSHKrcWAY-V0QWDqa3fSTQaDHWj5L3rqYgq-njgSFgoVwXKtezyIx0XZyc_W-hV4gDPSOxDQ30QyE6aRmNs2i7dMJfS9yHqeg8xhc_DKpu0oeetyfM8R41RKZRGpvUYmwwGtWhuBYFtAnBMr9HECAIqgEhRQLSSaLwlOoWnvGiMKMww'); background-size: cover; background-position: center; filter: contrast(1.2) sepia(1) hue-rotate(330deg) saturate(3);"></div>
+<!-- Gradient Overlay for readability -->
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+<!-- Content Container -->
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-gutter w-full flex flex-col items-center text-center gap-element-gap">
+<h1 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero uppercase text-outline leading-none max-w-5xl mt-12 md:mt-24">
+                    LIVE EVENTS &amp; <br/><span class="text-text-primary" style="-webkit-text-stroke: 0px;">DYNAMIC TICKETING</span>
+</h1>
+<!-- Search / Filter Pill -->
+<div class="mt-8 flex flex-col md:flex-row items-center gap-4 bg-surface-glass/40 backdrop-blur-md border border-white/10 rounded-full p-2 pl-6 shadow-xl w-full max-w-2xl transition-all hover:border-white/20">
+<span class="material-symbols-outlined text-text-secondary">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-text-primary placeholder-text-secondary flex-grow w-full font-body-md text-body-md outline-none" placeholder="Search artists, venues, or events..." type="text"/>
+<div class="h-6 w-px bg-white/20 mx-2 hidden md:block"></div>
+<div class="relative flex items-center bg-surface-container-high rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-neon-crimson text-sm mr-2">location_on</span>
+<select class="bg-transparent border-none text-text-primary text-sm font-label-micro appearance-none focus:ring-0 pr-6 outline-none cursor-pointer">
+<option class="bg-surface-container text-text-primary" value="mumbai">MUMBAI</option>
+<option class="bg-surface-container text-text-primary" value="bengaluru">BENGALURU</option>
+<option class="bg-surface-container text-text-primary" value="delhi">DELHI</option>
+</select>
+<span class="material-symbols-outlined text-text-secondary absolute right-3 pointer-events-none text-sm">arrow_drop_down</span>
+</div>
+<button class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-label-micro uppercase px-6 py-3 rounded-full hover:opacity-90 transition-opacity ml-2 w-full md:w-auto">
+                        FIND TICKETS
+                    </button>
+</div>
+</div>
+<!-- Ticker Info Strip -->
+<div class="absolute bottom-12 w-full border-y border-white/5 bg-black/40 backdrop-blur-sm py-2 overflow-hidden z-20">
+<div class="font-label-micro text-label-micro text-text-secondary tracking-widest flex items-center justify-center gap-8">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-neon-crimson animate-pulse"></span> TRENDING TODAY</span>
+<span class="text-white/20">•</span>
+<span class="text-white font-bold">42 LIVE EVENTS</span>
+<span class="text-white/20">•</span>
+<span>BUY TICKETS NOW</span>
+</div>
+</div>
+</section>
+<!-- Diagonal Ribbon -->
+<div class="relative w-full h-12 overflow-hidden z-20 -mt-6">
+<div class="absolute inset-0 bg-neon-crimson transform -rotate-[3deg] scale-110 flex items-center overflow-hidden shadow-2xl">
+<div class="ribbon-marquee font-label-micro text-label-micro text-white font-bold uppercase tracking-widest">
+                    LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST • LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST • LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST • LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST
+                </div>
+</div>
+</div>
+<!-- Grid Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter mt-section-gap relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="font-headline-section text-headline-section text-text-primary uppercase tracking-tight flex items-center gap-4">
+                        ONSTAGE THIS WEEK
+                        <span class="material-symbols-outlined text-neon-crimson text-4xl">arrow_right_alt</span>
+</h2>
+</div>
+<button class="bg-surface-glass border border-neon-crimson/50 text-neon-crimson font-label-micro text-label-micro px-6 py-2 rounded-full uppercase hover:bg-neon-crimson hover:text-white transition-all duration-300">
+                    CHECK OUT THE CALENDAR
+                </button>
+</div>
+<!-- 3 Column Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<article class="group relative rounded-xl overflow-hidden bg-surface-glass border border-white/5 backdrop-blur-md hover:border-white/20 transition-all duration-500 flex flex-col h-full">
+<!-- Image Area -->
+<div class="relative h-64 w-full overflow-hidden">
+<div class="absolute top-4 left-4 z-20 bg-neon-crimson text-white font-label-micro text-label-micro px-3 py-1 rounded shadow-lg uppercase">
+                            MUMBAI • OCT 15
+                        </div>
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="A dynamic live concert scene featuring a DJ performing on stage with dramatic blue and purple laser lighting sweeping across an ecstatic crowd. The setting is modern and high-tech, typical of a large-scale electronic music festival." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqcZZaD6T5OyNGwtifHHoo-0M55Z4kCRkdGa8ZSzB-ODPf5kn-C279oBmlvdNLpW8fRYS-0M_2Up0g5UNlwAzukSr9Br8y_kLt1U8MFlLgjjQmlWTI1Ew70DQcdhROpIErlZLlzDO8wPpVX9AyebIIz3qiNv9sXrVqDdkU_NqevvhmhzZX5BWxKCamGfRxrpimod-nw8AKgHfCLZHXEMA5y81zYy2u-zWodBGPmq1SvY1b8Sm--J7eeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-glass via-surface-glass/40 to-transparent z-10"></div>
+<!-- Capacity Chip -->
+<div class="absolute bottom-4 left-4 z-20 bg-surface-container-highest/80 backdrop-blur-sm border border-white/10 rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success-glow shadow-[0_0_8px_#22C55E]"></span>
+<span class="font-label-micro text-label-micro text-text-primary">Cap: 500 Seats</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-6 flex flex-col flex-grow relative z-20 bg-surface-glass">
+<h3 class="font-headline-section text-2xl font-bold text-text-primary mb-1 uppercase tracking-tight">EUPHORIA NIGHTS</h3>
+<p class="font-body-md text-text-secondary text-sm mb-6">Jio World Garden, BKC</p>
+<div class="mt-auto">
+<p class="font-label-numeric text-label-numeric text-primary mb-4">Starting ₹1,499</p>
+<button class="w-full bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-label-micro uppercase py-4 rounded-lg tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2 relative overflow-hidden group/btn">
+<span class="relative z-10 flex items-center gap-2">
+                                    VIEW TIERS &amp; RESERVE
+                                    <span class="material-symbols-outlined text-sm">timer</span>
+<span class="opacity-70">(10m Hold)</span>
+</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 (Sold Out) -->
+<article class="group relative rounded-xl overflow-hidden bg-surface-glass border border-white/5 backdrop-blur-md flex flex-col h-full opacity-80 grayscale-[30%]">
+<!-- Diagonal Stamp -->
+<div class="absolute top-8 -right-8 z-30 bg-neon-crimson text-white font-label-micro text-label-micro uppercase font-bold py-1 px-12 transform rotate-45 shadow-lg border-y border-white/20">
+                        SOLD OUT
+                    </div>
+<!-- Image Area -->
+<div class="relative h-64 w-full overflow-hidden">
+<div class="absolute top-4 left-4 z-20 bg-surface-container text-text-secondary font-label-micro text-label-micro px-3 py-1 rounded shadow-lg uppercase border border-white/10">
+                            BENGALURU • OCT 18
+                        </div>
+<img class="w-full h-full object-cover" data-alt="An energetic rock band performing live, shot from slightly below stage level. A guitarist is in mid-strum under harsh, dramatic white and red stage lights, surrounded by smoke machine effects. Moody, aggressive rock aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIiWxmjvbrXY4BPd_xxs8m0i_4CiazIhkvXHSqYyF1y5oILwvtdxTKG0NDf50TtMFZQLmt9SNiqintS4q4oYy7wTt3Cks_arWhTgfCRvk-Fl475QWsHbcNffJzaYVe_EVqIveLGRfgyAYEBeuV6kWIdzH3oIk4F2a8am1vjhtqA8b61PDVa3b4TDyCkHJ70vAjHyPMHx40BYmjPf-jcOq7V-fEiABMOWkbVcS2Da6xeeJligLy7voWVg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-glass via-surface-glass/40 to-transparent z-10"></div>
+<!-- Capacity Chip -->
+<div class="absolute bottom-4 left-4 z-20 bg-surface-container-highest/80 backdrop-blur-sm border border-white/10 rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error shadow-[0_0_8px_#ffb4ab]"></span>
+<span class="font-label-micro text-label-micro text-text-secondary line-through">Cap: 1200 Seats</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-6 flex flex-col flex-grow relative z-20 bg-surface-glass">
+<h3 class="font-headline-section text-2xl font-bold text-text-secondary mb-1 uppercase tracking-tight">THE SYNDICATE TOUR</h3>
+<p class="font-body-md text-text-secondary text-sm mb-6 opacity-50">Manpho Convention Centre</p>
+<div class="mt-auto">
+<p class="font-label-numeric text-label-numeric text-text-secondary mb-4 opacity-50">Starting ₹2,999</p>
+<button class="w-full bg-surface-container-high border border-white/5 text-text-secondary font-label-micro text-label-micro uppercase py-4 rounded-lg tracking-widest cursor-not-allowed">
+                                JOIN WAITLIST
+                            </button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group relative rounded-xl overflow-hidden bg-surface-glass border border-white/5 backdrop-blur-md hover:border-white/20 transition-all duration-500 flex flex-col h-full hidden lg:flex">
+<!-- Image Area -->
+<div class="relative h-64 w-full overflow-hidden">
+<div class="absolute top-4 left-4 z-20 bg-neon-crimson text-white font-label-micro text-label-micro px-3 py-1 rounded shadow-lg uppercase">
+                            DELHI • OCT 22
+                        </div>
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="A grand outdoor festival stage at twilight, illuminated by spectacular lighting rigs casting beams of magenta and gold into the night sky. A massive crowd stretches out before the stage, hands up in collective celebration. Epic, cinematic scale." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDKjQugH81Vw4lpoEs33TyiVPHdh5XeDj9ENLtoKZhyjLUnfDjnAfrjLB5OHHH8B2DO1yrVbj3ZsmG7ZefUZRQOYxDrm4aE1J_B8n6x_eSdvBIe1RMOd4GFaBVSQFcmeaN8_jdL4zqC3Ud28bKHw_C3mYB5QHYYQ5htldEMm1M52qcIVHyb1Sz--_D6k3gXkRVjng179itip-eLejiCQKUI-F-wrqpNDaqRXFNgv4TuV1gY5zN_3E5ow"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-glass via-surface-glass/40 to-transparent z-10"></div>
+<!-- Capacity Chip -->
+<div class="absolute bottom-4 left-4 z-20 bg-surface-container-highest/80 backdrop-blur-sm border border-white/10 rounded-full px-3 py-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-warning-glow shadow-[0_0_8px_#F59E0B] animate-pulse"></span>
+<span class="font-label-micro text-label-micro text-text-primary">Cap: 150 Seats Left</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-6 flex flex-col flex-grow relative z-20 bg-surface-glass">
+<h3 class="font-headline-section text-2xl font-bold text-text-primary mb-1 uppercase tracking-tight">NEON DESERT FEST</h3>
+<p class="font-body-md text-text-secondary text-sm mb-6">JLN Stadium Grounds</p>
+<div class="mt-auto">
+<p class="font-label-numeric text-label-numeric text-primary mb-4">Starting ₹899</p>
+<button class="w-full bg-transparent border border-neon-crimson text-neon-crimson hover:bg-neon-crimson hover:text-white font-label-micro text-label-micro uppercase py-4 rounded-lg tracking-widest transition-colors flex items-center justify-center gap-2">
+                                VIEW TIERS &amp; RESERVE
+                                <span class="material-symbols-outlined text-sm">timer</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-mobile md:px-gutter flex flex-col md:flex-row justify-between items-start max-w-container-max mx-auto border-t border-white/5 bg-surface-container-lowest gap-12 relative z-10">
+<div class="flex flex-col gap-6 max-w-xs">
+<div class="font-display-hero text-headline-section text-primary tracking-tighter">
+                SHOWUP
+            </div>
+<p class="font-body-md text-text-secondary text-sm">
+                Concert-grade ticketing for the modern era. Secure, fast, and built for fans.
+            </p>
+<div class="font-label-micro text-label-micro text-text-secondary mt-4">
+                © 2024 SHOWUP TICKETING. ALL RIGHTS RESERVED.
+            </div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-micro text-label-micro text-white mb-2">PLATFORM</h4>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Cookie Policy</a>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-micro text-label-micro text-white mb-2">FOR ORGANIZERS</h4>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Create Event</a>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="font-body-md text-text-secondary text-sm hover:text-primary transition-colors" href="#">Box Office App</a>
+</div>
+<div class="flex flex-col gap-4 max-w-sm w-full">
+<h4 class="font-label-micro text-label-micro text-white mb-2">STAY UPDATED</h4>
+<p class="font-body-md text-text-secondary text-sm mb-2">Get notified about exclusive drops and secret shows.</p>
+<div class="flex gap-2 w-full">
+<input class="bg-surface-glass border border-white/10 rounded px-4 py-2 text-text-primary text-sm focus:border-neon-crimson focus:ring-0 outline-none w-full" placeholder="Enter your email" type="email"/>
+<button class="bg-neon-crimson text-white px-6 py-2 rounded font-label-micro text-label-micro hover:bg-white hover:text-neon-crimson transition-colors whitespace-nowrap">
+                    SUBMIT
+                </button>
+</div>
+</div>
+</footer>
+</body></html>

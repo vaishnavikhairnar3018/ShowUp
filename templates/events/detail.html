@@ -4,35 +4,34 @@
 
 {% block content %}
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter relative">
-    <!-- Left Column (Event Main Content) -->
+    <!-- Left Column (Content Fold) -->
     <div class="lg:col-span-8 flex flex-col gap-8 z-10">
-        <!-- Hero Header Card -->
-        <section class="relative w-full h-[450px] md:h-[520px] rounded-2xl overflow-hidden group glass-card border border-white/10">
-            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcfz096yAVFaJZl_ZILKEEw_PExXoOT4JHBiKvGUAY60Jrvprjg68T3RQzwRfSAFj3mQRcZE0S9MidsxYbMxSRxunFteUJL0o9upI8dJ6Csn6FpsGTFoalvJedteWZ4ed-fPD7rkL3cOU2lb4ut3DMfgD3asgbr4SwsME0bLqa3E_gjFNaT40XCp-c2dwUknuy_8RyFu08PgWm1jqKLhyTaK95O_fTWsI8dMoIk690KJWcIOjw5qWT6g" alt="{{ event.title }}">
+        <!-- Hero Header -->
+        <section class="relative w-full h-[450px] md:h-[550px] rounded-2xl overflow-hidden group glass-card border border-white/10">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcfz096yAVFaJZl_ZILKEEw_PExXoOT4JHBiKvGUAY60Jrvprjg68T3RQzwRfSAFj3mQRcZE0S9MidsxYbMxSRxunFteUJL0o9upI8dJ6Csn6FpsGTFoalvJedteWZ4ed-fPD7rkL3cOU2lb4ut3DMfgD3asgbr4SwsME0bLqa3E_gjFNaT40XCp-c2dwUknuy_8RyFu08PgWm1jqKLhyTaK95O_fTWsI8dMoIk690KJWcIOjw5qWT6g" alt="{{ event.title }}"/>
             <div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
             
             <div class="absolute bottom-0 left-0 p-8 w-full flex flex-col gap-4">
-                <h1 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-[64px] uppercase text-stroke-outline leading-tight z-20 mix-blend-screen">
+                <h1 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero uppercase text-stroke-outline leading-none z-20 mix-blend-screen">
                     {{ event.title }}
                 </h1>
-                
-                <div class="flex flex-col md:flex-row gap-4 md:items-end justify-between mt-2">
+                <div class="flex flex-col md:flex-row gap-4 md:items-end justify-between mt-4">
                     <div class="flex flex-col gap-2">
                         <div class="flex items-center gap-2 text-primary font-label-micro text-xs uppercase font-bold">
-                            <span class="material-symbols-outlined text-base">calendar_today</span>
+                            <span class="material-symbols-outlined text-sm">calendar_today</span>
                             {{ event.start_time|date:"M d, Y @ g:i A" }}
                         </div>
-                        <div class="flex items-center gap-2 text-text-secondary font-label-micro text-xs uppercase">
-                            <span class="material-symbols-outlined text-base">location_on</span>
+                        <div class="flex items-center gap-2 text-on-surface-variant font-label-micro text-xs uppercase">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
                             {{ event.venue.name }}, {{ event.venue.city }}
                         </div>
                     </div>
-
-                    <!-- Venue Capacity Badge -->
+                    
+                    <!-- Capacity Badge -->
                     {% with allocated=event.total_allocated_tickets %}
                     <div class="glass-card rounded-full px-4 py-2 flex items-center gap-4 w-max bg-surface-container-highest/80">
-                        <span class="font-label-micro text-xs text-on-surface">Max Capacity: {{ event.venue.capacity }} Seats — Allocated: {{ allocated }}/{{ event.venue.capacity }}</span>
-                        <div class="w-24 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+                        <span class="font-label-micro text-xs text-on-surface">Max Venue Capacity: {{ event.venue.capacity }} Seats — Allocated: {{ allocated }}/{{ event.venue.capacity }}</span>
+                        <div class="w-24 h-1 bg-surface-variant rounded-full overflow-hidden">
                             <div class="h-full bg-primary progress-glow" style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%;"></div>
                         </div>
                     </div>
@@ -50,25 +49,25 @@
             </div>
         </div>
 
-        <!-- About Event Section -->
+        <!-- Content Fold -->
         <section class="flex flex-col gap-6">
-            <h2 class="font-headline-section text-2xl uppercase text-text-primary font-bold">About the Event</h2>
-            <p class="font-body-lg text-text-secondary leading-relaxed">
+            <h2 class="font-headline-section text-headline-section uppercase text-text-primary">About the Event</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
                 {{ event.description }}
             </p>
 
-            <!-- Venue Capacity Utilization Breakdowns -->
+            <!-- Venue Capacity Chart -->
             <div class="glass-card rounded-xl p-6 mt-4">
                 <h3 class="font-label-micro text-xs uppercase text-on-surface mb-4 font-bold tracking-wider">Venue Capacity Utilization & Tiers</h3>
                 <div class="flex flex-col gap-4">
                     {% for item in tiers_info %}
                         <div>
-                            <div class="flex justify-between font-label-micro text-xs text-text-secondary mb-1">
-                                <span>{{ item.tier.name }} (Available: {{ item.available }}/{{ item.tier.quantity }})</span>
+                            <div class="flex justify-between font-label-micro text-xs text-on-surface-variant mb-1">
+                                <span>{{ item.tier.name }} ({{ item.available }}/{{ item.tier.quantity }} Available)</span>
                                 <span class="font-bold text-white">₹{{ item.tier.price }}</span>
                             </div>
-                            <div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
-                                <div class="h-full {% if item.is_sold_out %}bg-red-500{% else %}bg-gradient-to-r from-primary to-purple-500{% endif %}" style="width: {% widthratio item.available item.tier.quantity 100 %}%;"></div>
+                            <div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+                                <div class="h-full {% if item.is_sold_out %}bg-primary{% else %}bg-gradient-to-r from-primary to-purple-500{% endif %}" style="width: {% widthratio item.available item.tier.quantity 100 %}%;"></div>
                             </div>
                         </div>
                     {% endfor %}
@@ -77,72 +76,85 @@
         </section>
     </div>
 
-    <!-- Right Column (Sticky Ticket Tier Selection Sidebar) -->
+    <!-- Right Column (Sticky Sidebar) -->
     <div class="lg:col-span-4 z-20">
         <div class="sticky top-24 flex flex-col gap-6">
             <!-- Ticket Tier Selection Card -->
             <div class="glass-card rounded-2xl p-6 flex flex-col gap-6 shadow-2xl relative overflow-hidden">
-                <h2 class="font-headline-section text-xl font-bold uppercase text-text-primary">Select Your Tier</h2>
+                <h2 class="font-headline-section text-headline-section uppercase text-text-primary">Select Your Tier</h2>
 
                 {% if tiers_info %}
-                    <div class="flex flex-col gap-6">
-                        {% for item in tiers_info %}
-                            <div class="flex flex-col gap-3 pb-6 border-b border-white/10 last:border-0 last:pb-0 relative">
+                    {% for item in tiers_info %}
+                        {% if item.is_sold_out %}
+                            <!-- Sold Out Tier -->
+                            <div class="flex flex-col gap-4 pb-6 border-b border-white/10 opacity-50 relative">
+                                <div class="absolute top-2 right-[-20px] bg-primary text-white font-label-micro text-[10px] uppercase py-1 px-6 transform rotate-45 shadow-lg z-10 font-bold">Sold Out</div>
                                 <div class="flex justify-between items-start">
                                     <div>
-                                        <h3 class="font-body-md text-base font-bold text-text-primary uppercase">{{ item.tier.name }}</h3>
-                                        <p class="font-label-numeric text-xl text-primary font-bold mt-1">₹{{ item.tier.price }}</p>
+                                        <h3 class="font-body-md text-body-md font-bold text-text-primary uppercase">{{ item.tier.name }}</h3>
+                                        <p class="font-label-numeric text-label-numeric text-on-surface-variant mt-1">₹{{ item.tier.price }}</p>
                                     </div>
-                                    {% if item.is_sold_out %}
-                                        <span class="bg-primary/20 text-primary border border-primary/50 px-2.5 py-1 rounded font-label-micro text-xs uppercase font-bold">Sold Out</span>
-                                    {% else %}
-                                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 px-2.5 py-1 rounded font-label-micro text-xs uppercase font-bold shadow-[0_0_8px_rgba(34,197,94,0.4)]">
-                                            {{ item.available }} Available
-                                        </span>
-                                    {% endif %}
+                                    <span class="bg-primary/20 text-primary border border-primary/50 px-2 py-1 rounded font-label-micro text-xs uppercase font-bold">Sold Out</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2 pointer-events-none">
+                                    <div class="flex items-center bg-surface-container-high rounded-lg border border-white/10 opacity-50">
+                                        <span class="px-4 font-label-numeric text-body-md text-white">0</span>
+                                    </div>
+                                    <button class="border border-white/10 text-on-surface-variant font-label-micro text-xs px-4 py-2 rounded uppercase tracking-wider cursor-not-allowed">
+                                        Unavailable
+                                    </button>
+                                </div>
+                            </div>
+                        {% else %}
+                            <!-- Available Tier -->
+                            <div class="flex flex-col gap-4 pb-6 border-b border-white/10 last:border-0 last:pb-0">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-body-md text-body-md font-bold text-text-primary uppercase">{{ item.tier.name }}</h3>
+                                        <p class="font-label-numeric text-label-numeric text-primary mt-1">₹{{ item.tier.price }}</p>
+                                    </div>
+                                    <span class="bg-success-glow/20 text-success-glow border border-success-glow/50 px-2 py-1 rounded font-label-micro text-xs uppercase font-bold shadow-[0_0_8px_rgba(34,197,94,0.5)]">
+                                        {{ item.available }} Available
+                                    </span>
                                 </div>
 
-                                {% if not item.is_sold_out %}
-                                    {% if user.is_authenticated and user.is_organizer and not user.is_superuser %}
-                                        <div class="mt-2 p-3 rounded-lg bg-surface-container-highest border border-white/5 text-text-secondary font-label-micro text-xs uppercase text-center flex items-center justify-center gap-1">
-                                            <span class="material-symbols-outlined text-sm">lock</span> Log in as an Attendee to reserve tickets
-                                        </div>
-                                    {% else %}
-                                        <form method="post" action="{% url 'reserve_tickets' item.tier.id %}" class="mt-2">
-                                            {% csrf_token %}
-                                            <div class="flex items-center justify-between gap-3">
-                                                <div class="flex items-center bg-surface-container-high rounded-lg border border-white/10 px-2">
-                                                    <select name="quantity" class="bg-transparent border-0 text-white font-label-numeric text-sm focus:ring-0">
-                                                        {% for i in "12345"|make_list %}
-                                                            {% if forloop.counter <= item.available %}
-                                                                <option value="{{ forloop.counter }}" class="bg-surface-container-highest text-white">{{ forloop.counter }} Ticket{% if forloop.counter > 1 %}s{% endif %}</option>
-                                                            {% endif %}
-                                                        {% endfor %}
-                                                    </select>
-                                                </div>
-                                                <button type="submit" class="bg-gradient-to-r from-primary to-purple-600 text-white font-label-micro text-xs font-bold px-5 py-2.5 rounded-lg uppercase tracking-wider hover:opacity-90 transition flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,23,68,0.4)]">
-                                                    Reserve <span class="material-symbols-outlined text-sm">timer</span>
-                                                </button>
+                                {% if user.is_authenticated and user.is_organizer and not user.is_superuser %}
+                                    <div class="flex items-center justify-center gap-2 p-3 rounded-lg bg-surface-container-highest border border-white/5 text-text-secondary font-label-micro text-xs uppercase">
+                                        <span class="material-symbols-outlined text-sm">lock</span> Log in as an Attendee to reserve tickets
+                                    </div>
+                                {% else %}
+                                    <form method="post" action="{% url 'reserve_tickets' item.tier.id %}" class="mt-2">
+                                        {% csrf_token %}
+                                        <div class="flex items-center justify-between gap-3">
+                                            <div class="flex items-center bg-surface-container-high rounded-lg border border-white/10 px-2">
+                                                <select name="quantity" class="bg-transparent border-0 text-white font-label-numeric text-sm focus:ring-0">
+                                                    {% for i in "12345"|make_list %}
+                                                        {% if forloop.counter <= item.available %}
+                                                            <option value="{{ forloop.counter }}" class="bg-surface-container-highest text-white">{{ forloop.counter }} Ticket{% if forloop.counter > 1 %}s{% endif %}</option>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </select>
                                             </div>
-                                        </form>
-                                    {% endif %}
+                                            <button type="submit" class="bg-gradient-to-r from-primary to-[#7c3aed] text-white font-label-micro text-xs px-4 py-2.5 rounded uppercase tracking-wider hover:opacity-90 transition flex items-center gap-2 shadow-glow">
+                                                Reserve <span class="material-symbols-outlined text-sm">timer</span>
+                                            </button>
+                                        </div>
+                                    </form>
                                 {% endif %}
                             </div>
-                        {% endfor %}
-                    </div>
+                        {% endif %}
+                    {% endfor %}
                 {% else %}
-                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-body-md text-sm">
-                        No ticket tiers available for this event yet.
-                    </div>
+                    <p class="text-text-secondary text-sm">No ticket tiers announced yet.</p>
                 {% endif %}
             </div>
 
             <!-- Security Notice Box -->
-            <div class="glass-card rounded-xl p-4 border-l-4 border-l-primary flex items-start gap-4">
+            <div class="glass-card rounded-lg p-4 border-l-4 border-l-primary flex items-start gap-4">
                 <span class="material-symbols-outlined text-primary text-2xl">security</span>
                 <div>
                     <h4 class="font-label-micro text-xs uppercase text-text-primary font-bold mb-1">Cart Lock Protection</h4>
-                    <p class="font-body-md text-xs text-text-secondary">Tickets are temporarily held for 10 minutes once reserved. Complete checkout to secure your spot.</p>
+                    <p class="font-body-md text-xs text-on-surface-variant">Tickets are temporarily held for 10 minutes once reserved. Complete checkout to secure your spot.</p>
                 </div>
             </div>
         </div>

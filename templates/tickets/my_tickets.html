@@ -3,69 +3,70 @@
 {% block title %}My Ticket Passes - ShowUp{% endblock %}
 
 {% block content %}
-<header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
     <div>
-        <h1 class="font-display-hero text-display-hero-mobile md:text-4xl uppercase text-stroke-outline tracking-wider">My Ticket Passes</h1>
-        <p class="font-body-md text-sm text-text-secondary mt-1">Manage your active reservations, confirmed tickets, and pass history.</p>
+        <h1 class="font-display-hero text-display-hero-mobile md:text-display-hero text-outline-heavy uppercase mb-2">My Ticket Passes</h1>
+        <p class="font-body-md text-sm text-text-secondary">View your active reservations, confirmed tickets, and pass history.</p>
     </div>
 </header>
 
+<!-- Ticket Grid -->
 {% if tickets %}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {% for ticket in tickets %}
-            <div class="glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row relative border border-white/10 group hover:border-primary/40 transition-all">
+            <div class="glass-card rounded-xl overflow-hidden flex flex-col md:flex-row relative border border-white/10 group hover:border-white/20 transition-all">
+                <!-- Status Chip -->
+                <div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-surface-container-highest/80 backdrop-blur px-3 py-1.5 rounded-full border border-white/10">
+                    {% if ticket.status == 'paid' %}
+                        <span class="w-2 h-2 rounded-full bg-success-glow animate-pulse"></span>
+                        <span class="font-label-micro text-xs text-success-glow uppercase font-bold">Paid & Confirmed</span>
+                    {% elif ticket.status == 'reserved' and ticket.expires_at > now %}
+                        <span class="w-2 h-2 rounded-full bg-warning-glow animate-pulse"></span>
+                        <span class="font-label-micro text-xs text-warning-glow uppercase font-bold">Active Hold</span>
+                    {% else %}
+                        <span class="w-2 h-2 rounded-full bg-error"></span>
+                        <span class="font-label-micro text-xs text-error uppercase font-bold">Expired / Cancelled</span>
+                    {% endif %}
+                </div>
+
+                <!-- Main Pass Content -->
                 <div class="p-6 md:w-2/3 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="font-label-micro text-xs text-text-secondary font-bold">ID #10{{ ticket.id }}</span>
-                            {% if ticket.status == 'paid' %}
-                                <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 px-3 py-1 rounded-full font-label-micro text-xs uppercase font-bold flex items-center gap-1 shadow-[0_0_8px_rgba(34,197,94,0.3)]">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Paid & Confirmed
-                                </span>
-                            {% elif ticket.status == 'reserved' and ticket.expires_at > now %}
-                                <span class="bg-amber-500/20 text-amber-300 border border-amber-500/50 px-3 py-1 rounded-full font-label-micro text-xs uppercase font-bold flex items-center gap-1">
-                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Active Hold
-                                </span>
-                            {% else %}
-                                <span class="bg-red-500/20 text-red-400 border border-red-500/50 px-3 py-1 rounded-full font-label-micro text-xs uppercase font-bold">
-                                    Expired / Cancelled
-                                </span>
-                            {% endif %}
-                        </div>
-
-                        <h3 class="font-headline-section text-xl font-bold text-white mb-1">{{ ticket.ticket_type.event.title }}</h3>
-                        <p class="font-body-md text-sm text-text-secondary mb-4 flex items-center gap-1">
-                            <span class="material-symbols-outlined text-sm">location_on</span> {{ ticket.ticket_type.event.venue.name }}, {{ ticket.ticket_type.event.venue.city }}
+                        <span class="font-label-micro text-xs text-text-secondary font-bold">PASS ID #10{{ ticket.id }}</span>
+                        <h3 class="font-headline-section text-2xl font-bold text-white mt-2 mb-1">{{ ticket.ticket_type.event.title }}</h3>
+                        <p class="font-body-md text-sm text-text-secondary mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-neon-crimson">location_on</span> {{ ticket.ticket_type.event.venue.name }}, {{ ticket.ticket_type.event.venue.city }}
                         </p>
                     </div>
 
-                    <div class="mt-4 p-4 bg-surface-container-highest/50 rounded-xl border border-white/5 flex justify-between items-center">
+                    <div class="mt-4 p-4 bg-surface-container-highest/50 rounded-lg border border-white/5 flex justify-between items-center">
                         <div>
                             <span class="font-label-micro text-xs text-primary font-bold uppercase block">{{ ticket.ticket_type.name }}</span>
-                            <span class="font-label-numeric text-lg text-white font-bold">₹{{ ticket.ticket_type.price }}</span>
+                            <span class="font-label-numeric text-xl text-white font-bold">₹{{ ticket.ticket_type.price }}</span>
                         </div>
                         <div class="text-right">
-                            <span class="font-label-micro text-xs text-text-secondary block">Date</span>
+                            <span class="font-label-micro text-xs text-text-secondary block uppercase">Date</span>
                             <span class="font-body-md text-xs text-white font-semibold">{{ ticket.ticket_type.event.start_time|date:"M d, Y" }}</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Stub Section -->
+                <!-- Digital Stub Tear-Off Section -->
                 <div class="p-6 md:w-1/3 bg-surface-container-highest/30 border-t md:border-t-0 md:border-l border-white/10 flex flex-col justify-between items-center text-center">
-                    <span class="material-symbols-outlined text-4xl text-primary mb-2">qr_code_2</span>
-                    <span class="font-label-micro text-[11px] text-text-secondary uppercase tracking-widest block mb-4">SHOWUP DIGITAL PASS</span>
+                    <span class="material-symbols-outlined text-5xl text-primary mb-2">qr_code_2</span>
+                    <span class="font-label-micro text-[10px] text-text-secondary uppercase tracking-widest block mb-4">SHOWUP DIGITAL PASS</span>
 
                     {% if ticket.status == 'paid' %}
-                        <div class="w-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 py-2 rounded-lg font-label-micro text-xs uppercase font-bold">
+                        <div class="w-full bg-success-glow/10 text-success-glow border border-success-glow/30 py-2 rounded font-label-micro text-xs uppercase font-bold">
                             Valid Pass
                         </div>
                     {% elif ticket.status == 'reserved' and ticket.expires_at > now %}
-                        <a href="{% url 'cart_checkout' %}" class="w-full bg-gradient-to-r from-primary to-purple-600 text-white py-2 rounded-lg font-label-micro text-xs uppercase font-bold hover:opacity-90 transition">
+                        <a href="{% url 'cart_checkout' %}" class="w-full bg-gradient-to-r from-neon-crimson to-electric-violet text-white py-2 rounded font-label-micro text-xs uppercase font-bold hover:opacity-90 transition shadow-glow">
                             Pay Now
                         </a>
                     {% else %}
-                        <div class="w-full bg-red-500/10 text-red-400 border border-red-500/30 py-2 rounded-lg font-label-micro text-xs uppercase">
+                        <div class="w-full bg-error/10 text-error border border-error/30 py-2 rounded font-label-micro text-xs uppercase">
                             Expired
                         </div>
                     {% endif %}
@@ -76,9 +77,9 @@
 {% else %}
     <div class="glass-card rounded-2xl p-12 text-center my-8">
         <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">confirmation_number</span>
-        <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2">No Ticket Passes Found</h3>
+        <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2 uppercase">No Ticket Passes Found</h3>
         <p class="text-text-secondary mb-6">You haven't reserved or purchased any tickets yet.</p>
-        <a href="{% url 'event_list' %}" class="bg-primary text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:bg-red-600 transition shadow-[0_0_15px_rgba(255,23,68,0.4)]">
+        <a href="{% url 'event_list' %}" class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:opacity-90 transition shadow-glow">
             Discover Events
         </a>
     </div>

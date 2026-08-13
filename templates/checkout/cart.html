@@ -3,35 +3,38 @@
 {% block title %}Reserved Cart Lock - ShowUp{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<header class="w-full mb-8 flex items-center justify-between pb-6 border-b border-white/10">
+<!-- Global Spotlight Radial Glow -->
+<div class="fixed inset-0 pointer-events-none z-[-1] radial-spotlight opacity-40"></div>
+
+<!-- Header -->
+<header class="w-full pb-6 mb-8 flex items-center justify-between border-b border-white/5 sticky top-0 z-40 bg-surface-glass/80 backdrop-blur-xl">
     <div class="flex items-center gap-4">
-        <a href="{% url 'event_list' %}" class="text-text-secondary hover:text-primary transition-colors flex items-center">
-            <span class="material-symbols-outlined">arrow_back</span>
+        <a class="text-text-primary hover:text-primary transition-colors flex items-center group" href="{% url 'event_list' %}">
+            <span class="material-symbols-outlined mr-2 group-hover:-translate-x-1 transition-transform">arrow_back</span>
         </a>
-        <h1 class="font-display-hero text-2xl md:text-3xl text-stroke-outline uppercase tracking-widest">Reserved Cart Lock</h1>
+        <h1 class="font-display-hero text-headline-section text-stroke uppercase tracking-widest hidden md:block">Reserved Cart Lock</h1>
     </div>
     
-    <div class="flex items-center gap-2 bg-surface-container-highest px-4 py-2 rounded-full border border-primary/20">
-        <div class="w-2.5 h-2.5 rounded-full bg-primary pulse-dot"></div>
-        <span class="font-label-micro text-xs text-primary font-bold uppercase tracking-wider">Lock Active</span>
+    <div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-primary/20">
+        <div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
+        <span class="font-label-micro text-xs text-primary uppercase font-bold">Lock Active</span>
     </div>
 </header>
 
 {% if tickets %}
     <!-- Timer Block -->
     <section class="w-full max-w-3xl mx-auto mb-12">
-        <div class="glass-card border border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md shadow-2xl">
+        <div class="bg-surface-glass border border-white/10 rounded-xl p-8 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md shadow-2xl">
             <div class="absolute inset-0 radial-spotlight opacity-50"></div>
             <div class="relative z-10 flex flex-col items-center">
                 <p class="font-label-micro text-xs text-text-secondary mb-6 tracking-[0.2em] font-bold">TIME REMAINING TO COMPLETE PAYMENT</p>
                 <div class="flex items-center gap-4 text-primary">
                     <div class="flex gap-2">
-                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
-                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="m1">0</span>
+                        <div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+                            <span class="font-label-numeric text-display-hero-mobile" id="m1">0</span>
                         </div>
-                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
-                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="m2">9</span>
+                        <div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+                            <span class="font-label-numeric text-display-hero-mobile" id="m2">9</span>
                         </div>
                     </div>
                     <div class="flex flex-col gap-2">
@@ -39,53 +42,53 @@
                         <div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
                     </div>
                     <div class="flex gap-2">
-                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
-                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="s1">5</span>
+                        <div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+                            <span class="font-label-numeric text-display-hero-mobile" id="s1">5</span>
                         </div>
-                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
-                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="s2">9</span>
+                        <div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+                            <span class="font-label-numeric text-display-hero-mobile" id="s2">9</span>
                         </div>
                     </div>
                 </div>
                 <div class="flex w-full justify-between mt-4 font-label-micro text-xs text-text-secondary px-6 font-semibold">
-                    <span>MINUTES</span>
-                    <span>SECONDS</span>
+                    <span>MIN</span>
+                    <span>SEC</span>
                 </div>
             </div>
             
             <!-- Progress Drain Bar -->
-            <div class="absolute bottom-0 left-0 w-full h-1.5 bg-surface-container-lowest">
-                <div class="h-full bg-primary timer-drain shadow-[0_0_10px_#FF1744]"></div>
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-lowest">
+                <div class="h-full bg-primary timer-drain shadow-[0_0_10px_#ff525f]"></div>
             </div>
         </div>
     </section>
 
     <!-- Main Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <!-- Cart Items Column -->
+        <!-- Cart Items -->
         <div class="lg:col-span-7 flex flex-col gap-4">
-            <h2 class="font-headline-section text-xl font-bold mb-2 text-text-primary uppercase">Your Reserved Tickets</h2>
+            <h2 class="font-headline-section text-headline-section mb-2 text-text-primary uppercase">Your Reserved Tickets</h2>
             
             <form id="payment-form" method="post" action="{% url 'confirm_payment' %}">
                 {% csrf_token %}
                 <div class="flex flex-col gap-4">
                     {% for ticket in tickets %}
-                        <div class="glass-card rounded-xl p-5 flex gap-6 relative group hover:border-white/20 transition-all items-center">
+                        <div class="bg-surface-glass border border-white/5 rounded-xl p-4 flex gap-6 relative group hover:border-white/20 transition-all items-center">
                             <input type="checkbox" name="ticket_ids" value="{{ ticket.id }}" checked class="form-checkbox text-primary rounded bg-surface-container-highest border-white/20 w-5 h-5">
                             
-                            <div class="w-20 h-20 rounded-lg bg-surface-container-highest overflow-hidden shrink-0 relative">
-                                <img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWlp5fhK20JwV6kjA3bI_R2iwAlyw-XXuFg92c95LPinSWFDABOoHNV9YWZkn7dQHgMJtfI5_GYL-SI7sADj1ERKegbJ0CxV7-EwiNDxNaLrRj6E8H38rrHjJOCu_04AZ5v_7LP2pe8GpvEtkWSCNTVnMQExGIL2sXTYjExd4rvEFHTciV3TIJbVxQT298prPwlWKeZMXicP5ewzkr6459Y-rox33o4qZp_Dg407Dr_TPJ74zj2PPYg" alt="Concert Ticket">
+                            <div class="w-24 h-24 rounded-lg bg-surface-container-highest overflow-hidden shrink-0 relative">
+                                <img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWlp5fhK20JwV6kjA3bI_R2iwAlyw-XXuFg92c95LPinSWFDABOoHNV9YWZkn7dQHgMJtfI5_GYL-SI7sADj1ERKegbJ0CxV7-EwiNDxNaLrRj6E8H38rrHjJOCu_04AZ5v_7LP2pe8GpvEtkWSCNTVnMQExGIL2sXTYjExd4rvEFHTciV3TIJbVxQT298prPwlWKeZMXicP5ewzkr6459Y-rox33o4qZp_Dg407Dr_TPJ74zj2PPYg" alt="Concert Ticket"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
                             </div>
                             
                             <div class="flex flex-col justify-center flex-grow">
-                                <h3 class="font-bold text-lg text-text-primary mb-1">{{ ticket.ticket_type.event.title }}</h3>
-                                <p class="font-body-md text-xs text-text-secondary mb-2">{{ ticket.ticket_type.name }} • {{ ticket.ticket_type.event.venue.name }}</p>
+                                <h3 class="font-bold text-body-lg text-text-primary mb-1">{{ ticket.ticket_type.event.title }}</h3>
+                                <p class="font-body-md text-text-secondary text-sm mb-2">{{ ticket.ticket_type.name }}</p>
                                 <div class="flex items-center gap-3">
-                                    <span class="font-label-numeric text-lg font-bold text-primary">₹{{ ticket.ticket_type.price }}</span>
-                                    <div class="px-2.5 py-0.5 rounded border border-primary/30 flex items-center gap-1 bg-primary/10">
-                                        <span class="material-symbols-outlined text-xs text-primary">timer</span>
-                                        <span class="font-label-micro text-xs text-primary font-bold countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">09:59</span>
+                                    <span class="font-label-numeric text-body-lg text-primary font-bold">₹{{ ticket.ticket_type.price }}</span>
+                                    <div class="px-2 py-0.5 rounded border border-primary/30 flex items-center gap-1 bg-primary/5">
+                                        <span class="material-symbols-outlined text-[14px] text-primary">timer</span>
+                                        <span class="font-label-micro text-xs text-primary countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">09:59</span>
                                     </div>
                                 </div>
                             </div>
@@ -95,46 +98,46 @@
             </form>
         </div>
 
-        <!-- Order Summary Sidebar -->
+        <!-- Order Summary Sticky -->
         <div class="lg:col-span-5 relative">
-            <div class="sticky top-28 glass-card rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col gap-6 border border-white/10">
-                <div class="border-b border-white/10 pb-4">
-                    <h3 class="font-headline-section text-lg font-bold mb-2 uppercase tracking-wide">Order Summary</h3>
-                    <p class="font-body-md text-sm text-text-secondary flex justify-between">Items Reserved <span>{{ tickets.count }} Ticket(s)</span></p>
-                    <p class="font-body-md text-sm text-text-secondary flex justify-between mt-1">Hold Duration <span class="text-primary font-bold">10 Minutes Lock</span></p>
+            <div class="sticky top-32 bg-surface-glass border border-white/10 rounded-xl p-6 backdrop-blur-xl shadow-2xl flex flex-col gap-6">
+                <div class="border-b border-white/5 pb-4">
+                    <h3 class="font-headline-section text-body-lg font-bold mb-2 uppercase tracking-wide">Order Summary</h3>
+                    <p class="font-body-md text-text-secondary flex justify-between">Items Reserved <span>{{ tickets.count }} Ticket(s)</span></p>
+                    <p class="font-body-md text-text-secondary flex justify-between mt-1">Hold Duration <span class="text-primary font-bold">10 Minutes</span></p>
                 </div>
-
-                <div class="flex flex-col gap-3 font-body-md text-sm text-text-secondary">
+                
+                <div class="flex flex-col gap-3 font-body-md text-text-secondary">
                     <div class="flex justify-between">
                         <span>Subtotal</span>
                         <span class="font-label-numeric text-white">₹{{ total_amount }}</span>
                     </div>
                 </div>
-
-                <div class="border-t border-white/10 pt-4 flex justify-between items-end">
-                    <span class="font-bold text-base uppercase text-text-primary">Total</span>
-                    <span class="font-label-numeric text-3xl font-bold text-primary">₹{{ total_amount }}</span>
+                
+                <div class="border-t border-white/5 pt-4 flex justify-between items-end">
+                    <span class="font-bold text-body-lg uppercase text-text-primary">Total</span>
+                    <span class="font-label-numeric text-headline-section text-primary font-bold">₹{{ total_amount }}</span>
                 </div>
 
-                <div class="flex flex-col gap-3 mt-2">
-                    <button type="submit" form="payment-form" class="w-full bg-gradient-to-r from-primary to-purple-600 hover:opacity-90 text-white font-bold uppercase tracking-wider py-4 rounded-xl flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01] active:scale-95 shadow-[0_0_20px_rgba(255,23,68,0.4)]">
+                <div class="flex flex-col gap-3 mt-4">
+                    <button type="submit" form="payment-form" class="w-full bg-gradient-to-r from-neon-crimson to-electric-violet hover:opacity-90 text-white font-bold uppercase tracking-[0.05em] py-4 rounded-lg flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] active:scale-95 shadow-[0_0_20px_rgba(255,23,68,0.4)]">
                         Confirm Payment
-                        <span class="material-symbols-outlined text-lg">lock</span>
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
                     </button>
-
+                    
                     <form method="post" action="{% url 'cancel_reservation' %}">
                         {% csrf_token %}
                         {% for ticket in tickets %}
                             <input type="hidden" name="ticket_ids" value="{{ ticket.id }}">
                         {% endfor %}
-                        <button type="submit" class="w-full border border-primary/20 text-text-secondary hover:text-red-400 hover:border-red-400/50 font-label-micro text-xs uppercase py-3 rounded-xl transition-colors">
+                        <button type="submit" class="w-full border border-primary/20 text-text-secondary hover:text-error hover:border-error/50 font-label-micro text-xs uppercase py-3 rounded-lg transition-colors">
                             Cancel Reservation
                         </button>
                     </form>
                 </div>
 
-                <p class="font-label-micro text-xs text-text-secondary text-center opacity-70">
-                    If payment is not completed within the 10-minute hold limit, reserved tickets will be released to the public.
+                <p class="font-label-micro text-xs text-text-secondary text-center opacity-60 mt-2">
+                    If payment is not completed within the time limit, these tickets will be released to the public.
                 </p>
             </div>
         </div>
@@ -144,7 +147,7 @@
         <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">remove_shopping_cart</span>
         <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2">Your Cart is Empty</h3>
         <p class="text-text-secondary mb-6">No active ticket reservations found. Browse events to lock your seats!</p>
-        <a href="{% url 'event_list' %}" class="bg-primary text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:bg-red-600 transition shadow-[0_0_15px_rgba(255,23,68,0.4)]">
+        <a href="{% url 'event_list' %}" class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:opacity-90 transition shadow-glow">
             Explore Events
         </a>
     </div>
@@ -154,7 +157,6 @@
 {% block extra_js %}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const firstExpires = document.querySelector(".countdown-timer")?.getAttribute("data-expires");
         const m1 = document.getElementById("m1");
         const m2 = document.getElementById("m2");
         const s1 = document.getElementById("s1");

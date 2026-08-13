@@ -3,9 +3,10 @@
 {% block title %}Organizer Portal - ShowUp{% endblock %}
 
 {% block content %}
+<!-- Top Bar -->
 <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
     <div>
-        <h1 class="font-display-hero text-display-hero-mobile md:text-4xl uppercase text-stroke-outline tracking-wider">Organizer Portal</h1>
+        <h1 class="font-display-hero text-display-hero-mobile md:text-4xl uppercase text-outline tracking-wider">Organizer Portal</h1>
         <p class="font-body-md text-sm text-text-secondary mt-1">Manage Venues, Events, and Allocate Ticket Tiers within physical Venue Capacity Limits.</p>
     </div>
     
@@ -13,7 +14,7 @@
         <a href="{% url 'create_venue' %}" class="border border-white/20 text-white hover:bg-white/10 px-4 py-2.5 rounded-xl font-label-micro text-xs uppercase font-bold tracking-wider transition flex items-center gap-1">
             <span class="material-symbols-outlined text-sm">add_location</span> Add Venue
         </a>
-        <a href="{% url 'create_event' %}" class="bg-gradient-to-r from-primary to-purple-600 text-white px-5 py-2.5 rounded-xl font-label-micro text-xs uppercase font-bold tracking-wider hover:opacity-90 transition flex items-center gap-1 shadow-[0_0_15px_rgba(255,23,68,0.4)]">
+        <a href="{% url 'create_event' %}" class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white px-5 py-2.5 rounded-xl font-label-micro text-xs uppercase font-bold tracking-wider hover:opacity-90 transition flex items-center gap-1 shadow-glow">
             <span class="material-symbols-outlined text-sm">event</span> Create Event
         </a>
     </div>
@@ -22,7 +23,7 @@
 <!-- Venues Section -->
 <section class="mb-12">
     <h2 class="font-headline-section text-xl font-bold uppercase text-text-primary mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary">domain</span> Venues ({{ venues.count }})
+        <span class="material-symbols-outlined text-neon-crimson">domain</span> Venues ({{ venues.count }})
     </h2>
 
     {% if venues %}
@@ -31,11 +32,11 @@
                 <div class="glass-card rounded-2xl p-6 border border-white/10">
                     <h3 class="font-headline-section text-lg font-bold text-white mb-1">{{ venue.name }}</h3>
                     <p class="font-body-md text-xs text-text-secondary mb-4 flex items-center gap-1">
-                        <span class="material-symbols-outlined text-xs">location_on</span> {{ venue.address }}, {{ venue.city }}
+                        <span class="material-symbols-outlined text-xs text-neon-crimson">location_on</span> {{ venue.address }}, {{ venue.city }}
                     </p>
                     <div class="glass-card rounded-xl p-3 bg-surface-container-highest/60 flex justify-between items-center border border-white/5">
-                        <span class="font-label-micro text-xs text-text-secondary uppercase">Max Physical Capacity:</span>
-                        <span class="font-label-numeric text-sm text-primary font-bold">{{ venue.capacity }} Seats</span>
+                        <span class="font-label-micro text-xs text-text-secondary uppercase font-semibold">Max Physical Capacity:</span>
+                        <span class="font-label-numeric text-sm text-neon-crimson font-bold">{{ venue.capacity }} Seats</span>
                     </div>
                 </div>
             {% endfor %}
@@ -50,7 +51,7 @@
 <!-- My Events Section -->
 <section>
     <h2 class="font-headline-section text-xl font-bold uppercase text-text-primary mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary">event_note</span> My Events ({{ events.count }})
+        <span class="material-symbols-outlined text-neon-crimson">event_note</span> My Events ({{ events.count }})
     </h2>
 
     {% if events %}
@@ -61,7 +62,7 @@
                         <div class="lg:col-span-5">
                             <div class="flex items-center gap-2 mb-1">
                                 <h3 class="font-headline-section text-xl font-bold text-white">{{ event.title }}</h3>
-                                <span class="bg-surface-container-highest text-text-secondary text-[11px] px-2.5 py-0.5 rounded font-label-micro uppercase">{{ event.status }}</span>
+                                <span class="bg-surface-container-highest text-text-secondary text-[11px] px-2.5 py-0.5 rounded font-label-micro uppercase font-bold">{{ event.status }}</span>
                             </div>
                             <p class="font-body-md text-xs text-text-secondary flex items-center gap-2">
                                 <span><span class="material-symbols-outlined text-xs">domain</span> {{ event.venue.name }} (Cap: {{ event.venue.capacity }})</span>
@@ -70,24 +71,24 @@
                             </p>
                         </div>
 
-                        <!-- Venue Capacity Meter -->
+                        <!-- Capacity Utilization Meter -->
                         <div class="lg:col-span-4">
-                            <small class="font-label-micro text-xs text-text-secondary uppercase block mb-1">Venue Capacity Allocation:</small>
+                            <small class="font-label-micro text-xs text-text-secondary uppercase font-bold block mb-1">Venue Capacity Utilization:</small>
                             {% with allocated=event.total_allocated_tickets %}
                                 <div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-1.5">
-                                    <div class="h-full {% if allocated > event.venue.capacity %}bg-red-500{% else %}bg-gradient-to-r from-primary to-purple-600{% endif %} progress-glow" 
+                                    <div class="h-full {% if allocated > event.venue.capacity %}bg-error{% else %}bg-gradient-to-r from-neon-crimson to-electric-violet{% endif %} progress-glow" 
                                          style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%;">
                                     </div>
                                 </div>
                                 <div class="flex justify-between font-label-micro text-xs text-text-secondary">
                                     <span>Allocated: {{ allocated }} / {{ event.venue.capacity }} Seats</span>
-                                    <span class="text-emerald-400 font-bold">Cap Avail: {{ event.venue.capacity|add:"-"|add:allocated }}</span>
+                                    <span class="text-success-glow font-bold">Available Cap: {{ event.venue.capacity|add:"-"|add:allocated }}</span>
                                 </div>
                             {% endwith %}
                         </div>
 
                         <div class="lg:col-span-3 text-lg-right">
-                            <a href="{% url 'add_ticket_tier' event.id %}" class="w-full lg:w-auto bg-surface-container-highest hover:bg-primary text-white font-label-micro text-xs font-bold uppercase px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1 border border-white/10">
+                            <a href="{% url 'add_ticket_tier' event.id %}" class="w-full lg:w-auto bg-surface-container-highest hover:bg-neon-crimson text-white font-label-micro text-xs font-bold uppercase px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1 border border-white/10 shadow-glow">
                                 <span class="material-symbols-outlined text-sm">add</span> Add Ticket Tier
                             </a>
                         </div>
@@ -112,9 +113,9 @@
     {% else %}
         <div class="glass-card rounded-2xl p-12 text-center">
             <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">event_note</span>
-            <h3 class="font-headline-section text-xl text-text-primary font-bold mb-2">No Events Created Yet</h3>
+            <h3 class="font-headline-section text-xl text-text-primary font-bold mb-2 uppercase">No Events Created Yet</h3>
             <p class="text-text-secondary mb-6">Create your first event and allocate ticket tiers within venue capacity.</p>
-            <a href="{% url 'create_event' %}" class="bg-primary text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:bg-red-600 transition shadow-[0_0_15px_rgba(255,23,68,0.4)]">
+            <a href="{% url 'create_event' %}" class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:opacity-90 transition shadow-glow">
                 Create New Event
             </a>
         </div>

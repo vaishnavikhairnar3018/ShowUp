@@ -1,112 +1,119 @@
 {% extends 'base.html' %}
 
-{% block title %}Explore Live Events & Concerts - ShowUp{% endblock %}
+{% block title %}ShowUp - Concert-Grade Ticketing & Live Discovery{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="relative w-full rounded-3xl overflow-hidden glass-card p-8 md:p-12 mb-12 border border-white/10">
-    <div class="relative z-10 flex flex-col gap-6 max-w-4xl">
-        <span class="bg-primary/20 text-primary border border-primary/50 px-4 py-1.5 rounded-full font-label-micro text-xs uppercase tracking-widest w-max flex items-center gap-2 shadow-[0_0_12px_rgba(255,23,68,0.4)]">
-            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Live Event Ticketing
-        </span>
-        
-        <h1 class="font-display-hero text-display-hero-mobile md:text-display-hero uppercase text-stroke-outline leading-tight tracking-tight">
-            LIVE EVENTS &<br/>CONCERT TICKETING
+<section class="relative w-full min-h-[60vh] flex flex-col items-center justify-center overflow-hidden rounded-3xl pt-8 pb-16 mb-12 border border-white/10 glass-card">
+    <!-- Duotone Background Image -->
+    <div class="absolute inset-0 z-0 opacity-40 mix-blend-luminosity rounded-3xl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfEAdRU2WFW4UA1cfRJbOqVaTi4vmYRCMf8-sXFR6MeZb32EPllcw0jBxhti4IHnGE2IwnbBEuSHKrcWAY-V0QWDqa3fSTQaDHWj5L3rqYgq-njgSFgoVwXKtezyIx0XZyc_W-hV4gDPSOxDQ30QyE6aRmNs2i7dMJfS9yHqeg8xhc_DKpu0oeetyfM8R41RKZRGpvUYmwwGtWhuBYFtAnBMr9HECAIqgEhRQLSSaLwlOoWnvGiMKMww'); background-size: cover; background-position: center; filter: contrast(1.2) sepia(1) hue-rotate(330deg) saturate(3);"></div>
+    
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 z-0 bg-gradient-to-t from-background via-background/80 to-transparent rounded-3xl"></div>
+    
+    <!-- Content Container -->
+    <div class="relative z-10 w-full flex flex-col items-center text-center gap-6 px-6">
+        <h1 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero uppercase text-outline leading-none max-w-5xl mt-6">
+            LIVE EVENTS & <br/><span class="text-text-primary" style="-webkit-text-stroke: 0px;">DYNAMIC TICKETING</span>
         </h1>
         
-        <p class="font-body-lg text-text-secondary max-w-2xl">
-            Discover exclusive concerts, tech summits, and VIP live events. Guaranteed 10-minute cart locking & thread-safe capacity validation.
-        </p>
-
-        <!-- Search & Filter Bar -->
-        <form method="get" class="flex flex-col md:flex-row gap-3 mt-4">
-            <div class="relative flex-grow">
-                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
-                <input type="text" name="q" value="{{ query }}" placeholder="Search by event title..." class="w-full bg-surface-container-highest border border-white/10 text-white rounded-xl pl-12 pr-4 py-3.5 focus:border-primary focus:ring-1 focus:ring-primary font-body-md">
-            </div>
+        <!-- Search / Filter Pill -->
+        <form method="get" class="mt-6 flex flex-col md:flex-row items-center gap-3 bg-surface-glass/60 backdrop-blur-md border border-white/10 rounded-full p-2 pl-6 shadow-2xl w-full max-w-3xl transition-all hover:border-white/20">
+            <span class="material-symbols-outlined text-text-secondary">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-text-primary placeholder-text-secondary flex-grow w-full font-body-md text-sm outline-none" name="q" value="{{ query }}" placeholder="Search artists, venues, or events..." type="text"/>
             
-            <div class="relative w-full md:w-56">
-                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">location_on</span>
-                <select name="city" class="w-full bg-surface-container-highest border border-white/10 text-white rounded-xl pl-12 pr-4 py-3.5 focus:border-primary focus:ring-1 focus:ring-primary font-body-md appearance-none">
-                    <option value="">All Cities</option>
+            <div class="h-6 w-px bg-white/20 mx-2 hidden md:block"></div>
+            
+            <div class="relative flex items-center bg-surface-container-high rounded-full px-4 py-2 w-full md:w-auto">
+                <span class="material-symbols-outlined text-neon-crimson text-sm mr-2">location_on</span>
+                <select name="city" class="bg-transparent border-none text-text-primary text-xs font-label-micro appearance-none focus:ring-0 pr-6 outline-none cursor-pointer">
+                    <option class="bg-surface-container text-text-primary" value="">ALL CITIES</option>
                     {% for city in cities %}
-                        <option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>
+                        <option class="bg-surface-container text-text-primary" value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city|upper }}</option>
                     {% endfor %}
                 </select>
+                <span class="material-symbols-outlined text-text-secondary absolute right-3 pointer-events-none text-sm">arrow_drop_down</span>
             </div>
-
-            <button type="submit" class="bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,23,68,0.4)]">
-                Filter Events
+            
+            <button type="submit" class="bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-xs font-bold uppercase px-8 py-3 rounded-full hover:opacity-90 transition-all shadow-glow w-full md:w-auto">
+                FIND TICKETS
             </button>
         </form>
     </div>
 </section>
 
-<!-- Diagonal Ribbon Divider -->
-<div class="relative h-12 w-full my-8 overflow-hidden flex items-center justify-center -mx-4 md:-mx-8">
-    <div class="absolute diagonal-ribbon-pattern py-2 shadow-xl z-0">
-        <p class="font-label-micro text-xs text-white font-bold uppercase tracking-widest">
-            • TICKETS SELLING FAST • PREPARE FOR IMPACT • SECURE YOUR SPOT • 10-MINUTE CART LOCK PROTECTION • TICKETS SELLING FAST • PREPARE FOR IMPACT
-        </p>
+<!-- Diagonal Ribbon Marquee -->
+<div class="relative w-full h-12 overflow-hidden z-20 my-6">
+    <div class="absolute inset-0 bg-neon-crimson transform -rotate-[2deg] scale-105 flex items-center overflow-hidden shadow-2xl">
+        <div class="ribbon-marquee font-label-micro text-xs text-white font-bold uppercase tracking-widest">
+            LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST • CONCURRENCY CONTROL • LIVE TICKETING • CART LOCK PROTECTED • SEATS FILLING FAST • LIVE TICKETING • CART LOCK PROTECTED
+        </div>
     </div>
 </div>
 
-<!-- Events Grid -->
-<section class="mt-12">
-    <div class="flex justify-between items-center mb-8">
-        <h2 class="font-headline-section text-headline-section uppercase text-text-primary">Upcoming Events</h2>
-        <span class="font-label-micro text-xs text-text-secondary uppercase tracking-widest">{{ events.count }} Event(s) Available</span>
+<!-- Onstage Events Section -->
+<section class="mt-12 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4 border-b border-white/10 pb-4">
+        <div>
+            <h2 class="font-headline-section text-headline-section text-text-primary uppercase tracking-tight flex items-center gap-3">
+                ONSTAGE THIS SEASON
+                <span class="material-symbols-outlined text-neon-crimson text-3xl">arrow_right_alt</span>
+            </h2>
+        </div>
+        <span class="font-label-micro text-xs text-text-secondary uppercase tracking-widest font-bold">{{ events.count }} Event(s) Available</span>
     </div>
 
     {% if events %}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for event in events %}
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-primary/50 transition-all duration-300">
-                    <div class="p-6">
-                        <!-- Top Badges -->
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded-full font-label-micro text-xs uppercase font-semibold flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs">location_on</span> {{ event.venue.city }}
-                            </span>
-                            <span class="font-label-micro text-xs text-text-secondary font-semibold uppercase">
-                                {{ event.start_time|date:"M d, Y" }}
-                            </span>
+                <article class="group relative rounded-2xl overflow-hidden bg-surface-glass border border-white/10 backdrop-blur-md hover:border-white/20 transition-all duration-500 flex flex-col h-full glass-card">
+                    <!-- Image Area -->
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <div class="absolute top-4 left-4 z-20 bg-neon-crimson text-white font-label-micro text-[11px] px-3 py-1 rounded-full shadow-lg uppercase font-bold tracking-wider">
+                            {{ event.venue.city|upper }} • {{ event.start_time|date:"M d" }}
                         </div>
+                        <img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqcZZaD6T5OyNGwtifHHoo-0M55Z4kCRkdGa8ZSzB-ODPf5kn-C279oBmlvdNLpW8fRYS-0M_2Up0g5UNlwAzukSr9Br8y_kLt1U8MFlLgjjQmlWTI1Ew70DQcdhROpIErlZLlzDO8wPpVX9AyebIIz3qiNv9sXrVqDdkU_NqevvhmhzZX5BWxKCamGfRxrpimod-nw8AKgHfCLZHXEMA5y81zYy2u-zWodBGPmq1SvY1b8Sm--J7eeg" alt="{{ event.title }}"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-glass via-surface-glass/40 to-transparent z-10"></div>
+                        
+                        <!-- Capacity Chip -->
+                        <div class="absolute bottom-4 left-4 z-20 bg-surface-container-highest/80 backdrop-blur-sm border border-white/10 rounded-full px-3 py-1 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-success-glow shadow-[0_0_8px_#22C55E]"></span>
+                            <span class="font-label-micro text-xs text-text-primary font-bold">Cap: {{ event.venue.capacity }} Seats</span>
+                        </div>
+                    </div>
 
-                        <h3 class="font-headline-section text-xl font-bold text-text-primary mb-2 group-hover:text-primary transition-colors">
+                    <!-- Content Area -->
+                    <div class="p-6 flex flex-col flex-grow relative z-20 bg-surface-glass">
+                        <h3 class="font-headline-section text-2xl font-bold text-text-primary mb-1 uppercase tracking-tight group-hover:text-neon-crimson transition-colors">
                             {{ event.title }}
                         </h3>
+                        <p class="font-body-md text-text-secondary text-xs mb-4">{{ event.venue.name }}</p>
                         
-                        <p class="font-body-md text-sm text-text-secondary mb-6 line-clamp-2">
-                            {{ event.description }}
-                        </p>
-                    </div>
-
-                    <div class="p-6 pt-0 mt-auto">
-                        <!-- Capacity Progress Bar -->
-                        <div class="glass-card rounded-xl p-3 mb-4 bg-surface-container-high/50">
-                            <div class="flex justify-between font-label-micro text-xs text-text-secondary mb-1.5">
-                                <span><span class="material-symbols-outlined text-xs align-middle">domain</span> {{ event.venue.name }}</span>
-                                <span class="text-white font-bold">Cap: {{ event.venue.capacity }} Seats</span>
-                            </div>
+                        <div class="mt-auto">
                             {% with allocated=event.total_allocated_tickets %}
-                                <div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary progress-glow" style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%;"></div>
+                                <div class="mb-4">
+                                    <div class="flex justify-between font-label-micro text-xs text-text-secondary mb-1">
+                                        <span>Capacity Utilization</span>
+                                        <span class="font-bold text-white">{{ allocated }}/{{ event.venue.capacity }}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+                                        <div class="h-full bg-neon-crimson" style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%;"></div>
+                                    </div>
                                 </div>
                             {% endwith %}
-                        </div>
 
-                        <a href="{% url 'event_detail' event.id %}" class="w-full bg-surface-container-highest hover:bg-primary text-white font-label-micro text-xs font-bold uppercase py-3 rounded-xl transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(255,23,68,0.5)]">
-                            View Tiers & Reserve <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
+                            <a href="{% url 'event_detail' event.id %}" class="w-full bg-gradient-to-r from-neon-crimson to-electric-violet text-white font-label-micro text-xs font-bold uppercase py-3.5 rounded-xl tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-glow">
+                                VIEW TIERS & RESERVE <span class="material-symbols-outlined text-sm">timer</span>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
             {% endfor %}
         </div>
     {% else %}
-        <div class="glass-card rounded-2xl p-12 text-center my-8">
+        <div class="glass-card rounded-2xl p-12 text-center my-8 border border-white/10">
             <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">event_busy</span>
-            <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2">No Events Found</h3>
+            <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2 uppercase">No Events Found</h3>
             <p class="text-text-secondary">Try searching for a different keyword or filter by city.</p>
         </div>
     {% endif %}

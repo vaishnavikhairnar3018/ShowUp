@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Ticket Passes - ShowUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Montserrat:wght@700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#5e3f3e",
+                        "tertiary-fixed": "#88f5e3",
+                        "on-primary-fixed-variant": "#920021",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-tertiary": "#003731",
+                        "primary-fixed": "#ffdad9",
+                        "outline": "#ae8787",
+                        "secondary": "#bdc2ff",
+                        "secondary-fixed": "#e0e0ff",
+                        "surface-variant": "#313540",
+                        "on-surface": "#dfe2f1",
+                        "inverse-primary": "#bf002e",
+                        "on-primary": "#680014",
+                        "tertiary-container": "#27a192",
+                        "text-primary": "#F8FAFC",
+                        "surface-glass": "#1E293B",
+                        "error-container": "#93000a",
+                        "surface-tint": "#ffb3b3",
+                        "surface-container-lowest": "#0a0e18",
+                        "primary-fixed-dim": "#ffb3b3",
+                        "tertiary-fixed-dim": "#6ad9c8",
+                        "surface-container-high": "#262a35",
+                        "text-secondary": "#94A3B8",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#5b0011",
+                        "primary-container": "#ff525f",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "surface-bright": "#353944",
+                        "on-secondary-fixed": "#000767",
+                        "warning-glow": "#F59E0B",
+                        "inverse-surface": "#dfe2f1",
+                        "surface-container-low": "#171b26",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#313540",
+                        "on-tertiary-container": "#00302a",
+                        "background": "#0f131d",
+                        "on-primary-fixed": "#400009",
+                        "on-tertiary-fixed": "#00201c",
+                        "inverse-on-surface": "#2c303b",
+                        "surface-dim": "#0f131d",
+                        "tertiary": "#6ad9c8",
+                        "primary": "#ffb3b3",
+                        "on-background": "#dfe2f1",
+                        "on-secondary": "#131e8c",
+                        "surface": "#0f131d",
+                        "secondary-container": "#2f3aa3",
+                        "surface-container": "#1c1f2a",
+                        "on-surface-variant": "#e8bcbb",
+                        "success-glow": "#22C55E"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "element-gap": "16px",
+                        "section-gap": "80px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-section": ["Montserrat"],
+                        "display-hero-mobile": ["Montserrat"],
+                        "label-numeric": ["JetBrains Mono"],
+                        "label-micro": ["Inter"],
+                        "display-hero": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-section": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-hero-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "0.05em", "fontWeight": "800" }],
+                        "label-numeric": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-micro": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-hero": ["84px", { "lineHeight": "90px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px #ffb3b3;
+        }
+        .text-outline-heavy {
+            color: transparent;
+            -webkit-text-stroke: 2px #ffb3b3;
+        }
+        .diagonal-stripes {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 179, 179, 0.05) 10px, rgba(255, 179, 179, 0.05) 20px);
+        }
+        .radial-spotlight {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 82, 95, 0.15) 0%, transparent 70%);
+        }
+        .tear-off-line {
+            border-left: 2px dashed rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen radial-spotlight overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface-glass backdrop-blur-xl border-b border-white/10 shadow-xl docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-gutter py-4 w-full max-w-container-max mx-auto">
+<div class="font-display-hero text-2xl tracking-tighter bg-gradient-to-r from-primary to-secondary-container bg-clip-text text-transparent">SHOWUP</div>
+<div class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#">Events</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">My Tickets</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#">Organize</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#">Shop</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-label-micro text-label-micro uppercase tracking-widest text-primary hover:text-white transition-colors duration-300">Attendee</button>
+<button class="hidden md:block font-label-micro text-label-micro uppercase tracking-widest text-on-surface-variant hover:text-white transition-colors duration-300">Organizer</button>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors duration-300">shopping_cart</span>
+<span class="material-symbols-outlined text-primary cursor-pointer transition-colors duration-300">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-12 pb-32">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-display-hero text-display-hero-mobile md:text-display-hero text-outline-heavy uppercase mb-4">My Ticket Passes</h1>
+</div>
+<!-- Filters -->
+<div class="flex gap-6 overflow-x-auto pb-2 scrollbar-hide">
+<button class="font-label-micro text-label-micro text-primary border-b-2 border-primary pb-1 uppercase whitespace-nowrap drop-shadow-[0_0_8px_rgba(255,82,95,0.5)]">All</button>
+<button class="font-label-micro text-label-micro text-on-surface-variant hover:text-primary transition-colors pb-1 uppercase whitespace-nowrap">Confirmed</button>
+<button class="font-label-micro text-label-micro text-on-surface-variant hover:text-primary transition-colors pb-1 uppercase whitespace-nowrap">Active Holds</button>
+<button class="font-label-micro text-label-micro text-on-surface-variant hover:text-primary transition-colors pb-1 uppercase whitespace-nowrap">Past</button>
+</div>
+</header>
+<!-- Ticket Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Card A: Confirmed -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col md:flex-row relative">
+<div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-surface-container-highest/80 backdrop-blur px-3 py-1.5 rounded-full border border-success-glow/30 drop-shadow-[0_0_8px_rgba(34,197,94,0.3)]">
+<span class="w-2 h-2 rounded-full bg-success-glow animate-pulse"></span>
+<span class="font-label-micro text-label-micro text-success-glow uppercase">Paid &amp; Confirmed</span>
+</div>
+<div class="p-6 md:w-2/3 flex flex-col justify-between">
+<div>
+<span class="font-label-micro text-label-micro text-text-secondary">ID #1042</span>
+<h3 class="font-headline-section text-headline-section text-white mt-2 mb-1">Neon Nights Festival</h3>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span> Cyber Dome, Neo-Tokyo
+                        </p>
+</div>
+<div class="mt-6 p-4 bg-surface-container-highest/50 rounded-lg border border-white/5">
+<p class="font-label-micro text-label-micro text-primary uppercase">VIP All-Access • ₹2,499</p>
+</div>
+</div>
+<div class="md:w-1/3 md:tear-off-line diagonal-stripes p-6 flex flex-col items-center justify-center border-t md:border-t-0 border-white/10">
+<div class="bg-white p-2 rounded-lg mb-4 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+<img alt="QR Code" class="w-24 h-24 object-contain" data-alt="A clean, high-contrast black and white QR code. The code is crisp and scannable, representing a digital ticket pass. It is displayed on a pure white background with a subtle drop shadow to lift it from the darker interface underneath." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Kd-heYWZJJzi3i4hJanulpharSkKcXQ5EFiKr7UwTMHnDdbwZib3oWjAG_9VjHCmoLyX6tQ-fURwHoh2-iIURIp9BgQ4a5g1AEwSwmfK4Mqrx6h0wlmlbK95aRhnLBDhts_mbTciuVOd7DsXmE0FrecpsmeWvjMbZoktN5sdAiUrspMUzUsSv-2llHYjhWXZJYDfnfE0avuY0xbPl1Tznxl6UmeJaULZMd73UuCAkgib-MHI6Wowpw"/>
+</div>
+<button class="font-label-micro text-label-micro text-white hover:text-primary transition-colors flex items-center gap-1">
+                        View Pass <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card B: Reserved -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col md:flex-row relative">
+<div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-surface-container-highest/80 backdrop-blur px-3 py-1.5 rounded-full border border-warning-glow/30 drop-shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+<span class="w-2 h-2 rounded-full bg-warning-glow animate-pulse"></span>
+<span class="font-label-micro text-label-micro text-warning-glow uppercase">Reserved (Active Lock)</span>
+</div>
+<div class="p-6 md:w-2/3 flex flex-col justify-between">
+<div>
+<span class="font-label-micro text-label-micro text-text-secondary">ID #1088</span>
+<h3 class="font-headline-section text-headline-section text-white mt-2 mb-1">Underground Synthwave</h3>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span> The Warehouse, LDN
+                        </p>
+</div>
+<div class="mt-4 flex items-center gap-4 bg-surface-container-low p-3 rounded-lg border border-warning-glow/20">
+<div class="flex items-center gap-1 text-warning-glow">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span class="font-label-numeric text-label-numeric text-xl">09:42</span>
+</div>
+<span class="font-label-micro text-label-micro text-text-secondary uppercase">Hold Expires Soon</span>
+</div>
+</div>
+<div class="md:w-1/3 md:tear-off-line bg-surface-container/50 p-6 flex flex-col items-center justify-center border-t md:border-t-0 border-white/10">
+<div class="text-center w-full">
+<p class="font-label-micro text-label-micro text-text-secondary uppercase mb-2">Total Due</p>
+<p class="font-headline-section text-headline-section text-white mb-6">₹1,200</p>
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-label-micro text-label-micro uppercase py-3 px-4 rounded hover:opacity-90 transition-opacity tracking-widest">
+                            Checkout
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card C: Cancelled -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col md:flex-row relative opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-surface-container-highest/80 backdrop-blur px-3 py-1.5 rounded-full border border-error/30">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-micro text-label-micro text-error uppercase">Expired / Cancelled</span>
+</div>
+<div class="p-6 md:w-2/3 flex flex-col justify-between">
+<div>
+<span class="font-label-micro text-label-micro text-text-secondary">ID #0921</span>
+<h3 class="font-headline-section text-headline-section text-white mt-2 mb-1">Acoustic Sessions</h3>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span> Intimate Lounge, NYC
+                        </p>
+</div>
+</div>
+<div class="md:w-1/3 md:tear-off-line bg-surface-container-lowest p-6 flex flex-col items-center justify-center border-t md:border-t-0 border-white/10">
+<button class="text-text-secondary hover:text-white font-label-micro text-label-micro uppercase underline transition-colors">
+                        Reserve Again
+                    </button>
+</div>
+</div>
+</div>
+<!-- Diagonal Ribbon Motif -->
+<div class="fixed top-1/2 left-0 w-full h-8 -rotate-[15deg] bg-primary flex items-center overflow-hidden z-[-1] opacity-20 pointer-events-none origin-center scale-150">
+<div class="whitespace-nowrap font-label-micro text-label-micro text-on-primary font-bold tracking-widest">
+                SHOWUP • LIVE TICKETS • SECURE ACCESS • SHOWUP • LIVE TICKETS • SECURE ACCESS • SHOWUP • LIVE TICKETS • SECURE ACCESS • SHOWUP • LIVE TICKETS • SECURE ACCESS
+            </div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container/90 backdrop-blur-lg border-t border-white/5 shadow-[0_-10px_20px_rgba(0,0,0,0.5)] docked full-width bottom-0 rounded-t-xl lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center py-3 px-6">
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">local_activity</span>
+<span class="font-label-micro text-label-micro">Feed</span>
+</a>
+<a class="text-primary flex flex-col items-center gap-1 hover:text-white transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="font-label-micro text-label-micro">Tickets</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-micro text-label-micro">Wallet</span>
+</a>
+<a class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-white transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-micro text-label-micro">Account</span>
+</a>
+</nav>
+</body></html>

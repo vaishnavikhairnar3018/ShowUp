@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShowUp - Reserved Cart Lock</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Montserrat:wght@700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#2f3aa3",
+                      "error": "#ffb4ab",
+                      "on-secondary-container": "#a8afff",
+                      "outline-variant": "#5e3f3e",
+                      "tertiary-fixed": "#88f5e3",
+                      "on-primary-fixed-variant": "#920021",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "on-tertiary": "#003731",
+                      "primary-fixed": "#ffdad9",
+                      "outline": "#ae8787",
+                      "secondary": "#bdc2ff",
+                      "secondary-fixed": "#e0e0ff",
+                      "surface-variant": "#313540",
+                      "on-surface": "#dfe2f1",
+                      "inverse-primary": "#bf002e",
+                      "on-primary": "#680014",
+                      "tertiary-container": "#27a192",
+                      "text-primary": "#F8FAFC",
+                      "surface-glass": "#1E293B",
+                      "error-container": "#93000a",
+                      "surface-tint": "#ffb3b3",
+                      "surface-container-lowest": "#0a0e18",
+                      "primary-fixed-dim": "#ffb3b3",
+                      "tertiary-fixed-dim": "#6ad9c8",
+                      "surface-container-high": "#262a35",
+                      "text-secondary": "#94A3B8",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#5b0011",
+                      "primary-container": "#ff525f",
+                      "on-tertiary-fixed-variant": "#005047",
+                      "surface-bright": "#353944",
+                      "on-secondary-fixed": "#000767",
+                      "warning-glow": "#F59E0B",
+                      "inverse-surface": "#dfe2f1",
+                      "surface-container-low": "#171b26",
+                      "on-error": "#690005",
+                      "surface-container-highest": "#313540",
+                      "on-tertiary-container": "#00302a",
+                      "background": "#0f131d",
+                      "on-primary-fixed": "#400009",
+                      "on-tertiary-fixed": "#00201c",
+                      "inverse-on-surface": "#2c303b",
+                      "surface-dim": "#0f131d",
+                      "tertiary": "#6ad9c8",
+                      "primary": "#ffb3b3",
+                      "on-background": "#dfe2f1",
+                      "on-secondary": "#131e8c",
+                      "surface": "#0f131d",
+                      "secondary-container": "#2f3aa3",
+                      "surface-container": "#1c1f2a",
+                      "on-surface-variant": "#e8bcbb",
+                      "success-glow": "#22C55E"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "element-gap": "16px",
+                      "section-gap": "80px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "headline-section": ["Montserrat"],
+                      "display-hero-mobile": ["Montserrat"],
+                      "label-numeric": ["JetBrains Mono"],
+                      "label-micro": ["Inter"],
+                      "display-hero": ["Montserrat"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-section": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-hero-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                      "label-numeric": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-micro": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "0.08em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .text-stroke {
+            -webkit-text-stroke: 1px #ffb3b3;
+            color: transparent;
+        }
+        .radial-glow {
+            background: radial-gradient(circle at center, rgba(255, 82, 95, 0.15) 0%, transparent 70%);
+        }
+        .timer-drain {
+            animation: drain 600s linear forwards;
+        }
+        @keyframes drain {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.5); }
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary font-body-md min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Global Background Elements -->
+<div class="fixed inset-0 pointer-events-none z-[-1] radial-glow"></div>
+<div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none z-[-1]"></div>
+<!-- Header -->
+<header class="w-full px-margin-mobile md:px-gutter py-6 flex items-center justify-between border-b border-white/5 sticky top-0 z-50 bg-surface-glass/80 backdrop-blur-xl">
+<a class="text-text-primary hover:text-primary transition-colors flex items-center group" href="#">
+<span class="material-symbols-outlined mr-2 group-hover:-translate-x-1 transition-transform">arrow_back</span>
+</a>
+<div class="flex items-center gap-4">
+<h1 class="font-display-hero text-headline-section text-stroke uppercase tracking-widest hidden md:block">Reserved Cart Lock</h1>
+<div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-primary-container pulse-dot"></div>
+<span class="font-label-micro text-label-micro text-primary uppercase">Lock Active</span>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-gap flex flex-col gap-element-gap">
+<!-- Timer Block -->
+<section class="w-full max-w-3xl mx-auto mb-12">
+<div class="bg-surface-glass border border-white/10 rounded-xl p-8 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md shadow-2xl">
+<div class="absolute inset-0 radial-glow opacity-50"></div>
+<div class="relative z-10 flex flex-col items-center">
+<p class="font-label-micro text-label-micro text-text-secondary mb-6 tracking-[0.2em]">TIME REMAINING TO COMPLETE PAYMENT</p>
+<div class="flex items-center gap-4 text-primary">
+<div class="flex gap-2">
+<div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+<span class="font-label-numeric text-display-hero-mobile">0</span>
+</div>
+<div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+<span class="font-label-numeric text-display-hero-mobile">9</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
+<div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
+</div>
+<div class="flex gap-2">
+<div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+<span class="font-label-numeric text-display-hero-mobile">5</span>
+</div>
+<div class="w-20 h-24 bg-surface-container-highest border border-primary/30 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,82,95,0.2)]">
+<span class="font-label-numeric text-display-hero-mobile">9</span>
+</div>
+</div>
+</div>
+<div class="flex w-full justify-between mt-4 font-label-micro text-label-micro text-text-secondary px-6">
+<span>MIN</span>
+<span>SEC</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-lowest">
+<div class="h-full bg-primary-container timer-drain shadow-[0_0_10px_#ff525f]"></div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Cart Items -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<h2 class="font-headline-section text-headline-section mb-2 text-text-primary">Your Reserved Tickets</h2>
+<!-- Ticket Item 1 -->
+<div class="bg-surface-glass border border-white/5 rounded-xl p-4 flex gap-6 relative group hover:border-white/20 transition-all">
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A dark moody concert poster graphic with neon lights and a silhouetted crowd." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWlp5fhK20JwV6kjA3bI_R2iwAlyw-XXuFg92c95LPinSWFDABOoHNV9YWZkn7dQHgMJtfI5_GYL-SI7sADj1ERKegbJ0CxV7-EwiNDxNaLrRj6E8H38rrHjJOCu_04AZ5v_7LP2pe8GpvEtkWSCNTVnMQExGIL2sXTYjExd4rvEFHTciV3TIJbVxQT298prPwlWKeZMXicP5ewzkr6459Y-rox33o4qZp_Dg407Dr_TPJ74zj2PPYg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+</div>
+<div class="flex flex-col justify-center flex-grow">
+<h3 class="font-bold text-body-lg text-text-primary mb-1">Bengaluru Music &amp; Arts Festival</h3>
+<p class="font-body-md text-text-secondary mb-2">VIP Stage Pass</p>
+<div class="flex items-center gap-3">
+<span class="font-label-numeric text-body-lg text-primary">₹1,499</span>
+<div class="px-2 py-0.5 rounded border border-primary/30 flex items-center gap-1 bg-primary/5">
+<span class="material-symbols-outlined text-[14px] text-primary">timer</span>
+<span class="font-label-micro text-label-micro text-primary">09:59</span>
+</div>
+</div>
+</div>
+<button class="absolute top-4 right-4 text-text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Ticket Item 2 -->
+<div class="bg-surface-glass border border-white/5 rounded-xl p-4 flex gap-6 relative group hover:border-white/20 transition-all">
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="Abstract neon geometric shapes representing an electronic music festival in a dark setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRca52BwbRH-xnTTqs81egFKGGy-kCwyvTmoEHU8M1b0MQrNz57qS9UApywvgMp0PwsDnAP88Kix2kF-6tP67ZpIpExRMCrS2W4n8GDS0SpA9CHTtc4ca_QVQWyQ0a8FWlZry4VyBoCc7adx9brkdH43e2cr_8y7eVVadivvN7HUyB9XUQRHdd8azzzFaPaV6LiOVk8phAEw9eXmmOQQNRHaXEwZAsGbCl4NLi1jvY_aZnsYEGs0go4g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+</div>
+<div class="flex flex-col justify-center flex-grow">
+<h3 class="font-bold text-body-lg text-text-primary mb-1">Bengaluru Music &amp; Arts Festival</h3>
+<p class="font-body-md text-text-secondary mb-2">VIP Stage Pass</p>
+<div class="flex items-center gap-3">
+<span class="font-label-numeric text-body-lg text-primary">₹1,499</span>
+<div class="px-2 py-0.5 rounded border border-primary/30 flex items-center gap-1 bg-primary/5">
+<span class="material-symbols-outlined text-[14px] text-primary">timer</span>
+<span class="font-label-micro text-label-micro text-primary">09:59</span>
+</div>
+</div>
+</div>
+<button class="absolute top-4 right-4 text-text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Order Summary Sticky -->
+<div class="lg:col-span-5 relative">
+<div class="sticky top-32 bg-surface-glass border border-white/10 rounded-xl p-6 backdrop-blur-xl shadow-2xl flex flex-col gap-6">
+<div class="border-b border-white/5 pb-4">
+<h3 class="font-headline-section text-body-lg font-bold mb-2 uppercase tracking-wide">Order Summary</h3>
+<p class="font-body-md text-text-secondary flex justify-between">Items Reserved <span>2 Tickets</span></p>
+<p class="font-body-md text-text-secondary flex justify-between mt-1">Hold Duration <span class="text-primary font-bold">10 Minutes</span></p>
+</div>
+<div class="flex flex-col gap-3 font-body-md text-text-secondary">
+<div class="flex justify-between">
+<span>Subtotal</span>
+<span class="font-label-numeric">₹2,998</span>
+</div>
+<div class="flex justify-between">
+<span>Processing Fee</span>
+<span class="font-label-numeric">₹150</span>
+</div>
+<div class="flex justify-between">
+<span>Taxes</span>
+<span class="font-label-numeric">₹270</span>
+</div>
+</div>
+<div class="border-t border-white/5 pt-4 flex justify-between items-end">
+<span class="font-bold text-body-lg uppercase text-text-primary">Total</span>
+<span class="font-label-numeric text-headline-section text-primary">₹3,418</span>
+</div>
+<div class="flex flex-col gap-3 mt-4">
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container hover:from-primary hover:to-secondary text-white font-bold uppercase tracking-[0.05em] py-4 rounded-lg flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] active:scale-95 shadow-[0_0_20px_rgba(255,82,95,0.3)] hover:shadow-[0_0_30px_rgba(255,82,95,0.5)]">
+                            Confirm Payment
+                            <span class="material-symbols-outlined text-[20px]">lock</span>
+</button>
+<button class="w-full border border-primary/20 text-text-secondary hover:text-error hover:border-error/50 font-label-micro text-label-micro uppercase py-3 rounded-lg transition-colors">
+                            Cancel Reservation
+                        </button>
+</div>
+<p class="font-label-micro text-label-micro text-text-secondary text-center opacity-60 mt-2">
+                        If payment is not completed within the time limit, these tickets will be released to the public.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple client-side timer simulation for visual effect
+        let timeLeft = 599; // 9:59
+        const minsEls = document.querySelectorAll('.font-label-numeric.text-display-hero-mobile');
+        
+        setInterval(() => {
+            if(timeLeft > 0) {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                
+                const mStr = m.toString().padStart(2, '0');
+                const sStr = s.toString().padStart(2, '0');
+                
+                if(minsEls.length >= 4) {
+                    minsEls[0].innerText = mStr[0];
+                    minsEls[1].innerText = mStr[1];
+                    minsEls[2].innerText = sStr[0];
+                    minsEls[3].innerText = sStr[1];
+                }
+            }
+        }, 1000);
+    </script>
+</body></html>
