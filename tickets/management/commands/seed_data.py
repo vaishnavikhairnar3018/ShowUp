@@ -2,19 +2,19 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 from django.contrib.auth import get_user_model
-from tickets.models import Venue, Event, TicketType, Ticket
+from tickets.models import Venue, Event, TicketType
 
 User = get_user_model()
 
 class Command(BaseCommand):
-    help = 'Seeds initial sample venues, events, and ticket tiers for ShowUp'
+    help = 'Seeds initial sample venues, events, and ticket tiers in INR for ShowUp'
 
     def handle(self, *args, **options):
         # 1. Create Sample Users
         org_user, created = User.objects.get_or_create(
             username='organizer1',
             defaults={
-                'email': 'organizer@showup.com',
+                'email': 'organizer@showup.in',
                 'role': User.Role.ORGANIZER
             }
         )
@@ -25,7 +25,7 @@ class Command(BaseCommand):
         att_user, created = User.objects.get_or_create(
             username='attendee1',
             defaults={
-                'email': 'attendee@showup.com',
+                'email': 'attendee@showup.in',
                 'role': User.Role.ATTENDEE
             }
         )
@@ -33,25 +33,25 @@ class Command(BaseCommand):
             att_user.set_password('pass1234')
             att_user.save()
 
-        # 2. Create Venues
+        # 2. Create Venues in India
         venue1, _ = Venue.objects.get_or_create(
-            name='Silicon Dome Arena',
-            defaults={'address': '400 Innovation Way', 'city': 'San Francisco', 'capacity': 100}
+            name='Jio World Convention Centre',
+            defaults={'address': 'BKC, Bandra East', 'city': 'Mumbai', 'capacity': 100}
         )
 
         venue2, _ = Venue.objects.get_or_create(
-            name='Metropolitan Music Hall',
-            defaults={'address': '789 Broadway Ave', 'city': 'New York', 'capacity': 50}
+            name='Manpho Convention Centre',
+            defaults={'address': 'Nagavara, Manyata Tech Park Road', 'city': 'Bengaluru', 'capacity': 50}
         )
 
         # 3. Create Events
         now = timezone.now()
         event1, _ = Event.objects.get_or_create(
-            title='AI & Cloud Summit 2026',
+            title='India Tech & AI Summit 2026',
             defaults={
                 'organizer': org_user,
                 'venue': venue1,
-                'description': 'The premier gathering for AI engineers, system architects, and developers.',
+                'description': 'The premier gathering for AI engineers, founders, and system architects across India.',
                 'start_time': now + timedelta(days=10),
                 'end_time': now + timedelta(days=10, hours=8),
                 'status': Event.Status.PUBLISHED
@@ -59,38 +59,38 @@ class Command(BaseCommand):
         )
 
         event2, _ = Event.objects.get_or_create(
-            title='Indie Music & Arts Fest',
+            title='Bengaluru Music & Arts Festival',
             defaults={
                 'organizer': org_user,
                 'venue': venue2,
-                'description': 'An evening of live indie rock, visual art installations, and organic food.',
+                'description': 'An unforgettable evening of live indie fusion bands, visual art, and food pop-ups.',
                 'start_time': now + timedelta(days=14),
                 'end_time': now + timedelta(days=14, hours=5),
                 'status': Event.Status.PUBLISHED
             }
         )
 
-        # 4. Create Ticket Tiers
+        # 4. Create Ticket Tiers in INR (₹)
         TicketType.objects.get_or_create(
             event=event1,
-            name='VIP All-Access',
-            defaults={'price': 299.00, 'quantity': 30}
+            name='VIP All-Access Pass',
+            defaults={'price': 2499.00, 'quantity': 30}
         )
         TicketType.objects.get_or_create(
             event=event1,
             name='General Admission',
-            defaults={'price': 99.00, 'quantity': 70}
+            defaults={'price': 999.00, 'quantity': 70}
         )
 
         TicketType.objects.get_or_create(
             event=event2,
             name='VIP Stage Pass',
-            defaults={'price': 120.00, 'quantity': 15}
+            defaults={'price': 1499.00, 'quantity': 15}
         )
         TicketType.objects.get_or_create(
             event=event2,
             name='Early Bird Pass',
-            defaults={'price': 45.00, 'quantity': 35}
+            defaults={'price': 499.00, 'quantity': 35}
         )
 
-        self.stdout.write(self.style.SUCCESS("Successfully seeded ShowUp database with sample data!"))
+        self.stdout.write(self.style.SUCCESS("Successfully seeded ShowUp database with INR sample data!"))

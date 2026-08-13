@@ -38,7 +38,7 @@
 
                                 <div class="d-flex align-items-center gap-3 ms-4 ms-md-0">
                                     <div class="text-end">
-                                        <div class="fs-4 fw-extrabold text-light">${{ ticket.ticket_type.price }}</div>
+                                        <div class="fs-4 fw-extrabold text-light">₹{{ ticket.ticket_type.price }}</div>
                                         <div class="timer-badge countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">
                                             <i class="bi bi-stopwatch me-1"></i> <span class="timer-text">10:00</span>
                                         </div>
@@ -65,7 +65,7 @@
 
                     <div class="d-flex justify-content-between text-light fs-4 fw-extrabold mb-4">
                         <span>Total Due:</span>
-                        <span style="color: #38bdf8;">${{ total_amount }}</span>
+                        <span style="color: #38bdf8;">₹{{ total_amount }}</span>
                     </div>
 
                     <button type="submit" form="payment-form" class="btn btn-gradient w-100 py-3 fw-bold fs-5 mb-3">

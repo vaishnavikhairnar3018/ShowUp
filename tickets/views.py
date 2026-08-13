@@ -240,7 +240,7 @@ def add_ticket_tier_view(request, event_id):
                 ticket_type.save()
                 messages.success(
                     request, 
-                    f"Tier '{ticket_type.name}' ({ticket_type.quantity} tickets @ ${ticket_type.price}) added to '{event.title}'."
+                    f"Tier '{ticket_type.name}' ({ticket_type.quantity} tickets @ ₹{ticket_type.price}) added to '{event.title}'."
                 )
                 return redirect('organizer_dashboard')
             except ValidationError as e:

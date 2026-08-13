@@ -124,7 +124,7 @@ class TicketType(models.Model):
         return max(0, self.quantity - taken)
 
     def __str__(self):
-        return f"{self.name} - ${self.price} ({self.event.title})"
+        return f"{self.name} - ₹{self.price} ({self.event.title})"
 
 
 class Ticket(models.Model):
