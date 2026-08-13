@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}My Tickets - ShowUp{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-light mb-1"><i class="bi bi-ticket-detailed me-2"></i> My Ticket Passes</h2>
+            <p class="text-secondary mb-0">View your active reservations, confirmed tickets, and purchase history.</p>
+        </div>
+    </div>
+
+    {% if tickets %}
+        <div class="row g-4">
+            {% for ticket in tickets %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            {% if ticket.status == 'paid' %}
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Paid & Confirmed
+                                </span>
+                            {% elif ticket.status == 'reserved' and ticket.expires_at > now %}
+                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-1 rounded-pill fw-bold">
+                                    <i class="bi bi-hourglass-split me-1"></i> Reserved (Active Lock)
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill fw-bold">
+                                    <i class="bi bi-x-circle-fill me-1"></i> Cancelled / Expired
+                                </span>
+                            {% endif %}
+                            <small class="text-secondary fw-bold">#{{ ticket.id }}</small>
+                        </div>
+
+                        <h4 class="fw-bold text-light mb-1">{{ ticket.ticket_type.event.title }}</h4>
+                        <div class="text-indigo-400 fw-semibold mb-3" style="color: #a5b4fc;">
+                            {{ ticket.ticket_type.name }} • ${{ ticket.ticket_type.price }}
+                        </div>
+
+                        <div class="text-secondary small mb-4 flex-grow-1">
+                            <div class="mb-1"><i class="bi bi-geo-alt me-1"></i> {{ ticket.ticket_type.event.venue.name }}, {{ ticket.ticket_type.event.venue.city }}</div>
+                            <div><i class="bi bi-calendar me-1"></i> {{ ticket.ticket_type.event.start_time|date:"M d, Y @ g:i A" }}</div>
+                        </div>
+
+                        <div class="border-top border-secondary-subtle pt-3 mt-auto">
+                            {% if ticket.status == 'paid' %}
+                                <div class="p-2 rounded bg-dark border border-secondary text-center text-success small fw-semibold">
+                                    <i class="bi bi-shield-check me-1"></i> Ticket Confirmed
+                                </div>
+                            {% elif ticket.status == 'reserved' and ticket.expires_at > now %}
+                                <a href="{% url 'cart_checkout' %}" class="btn btn-gradient w-100 btn-sm">
+                                    Complete Checkout <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            {% else %}
+                                <div class="text-secondary small text-center">Expired on {{ ticket.expires_at|date:"M d, g:i A" }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-5">
+            <i class="bi bi-ticket text-secondary display-1 mb-3"></i>
+            <h4 class="text-light fw-bold">No Tickets Found</h4>
+            <p class="text-secondary mb-4">You haven't reserved or purchased any tickets yet.</p>
+            <a href="{% url 'event_list' %}" class="btn btn-gradient px-4 py-2">Discover Events</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

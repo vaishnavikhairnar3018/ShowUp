@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Organizer Portal - ShowUp{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-5">
+        <div>
+            <h2 class="fw-bold text-light mb-1"><i class="bi bi-speedometer2 me-2"></i> Organizer Dashboard</h2>
+            <p class="text-secondary mb-0">Manage Venues, Setup Events, and Allocate Ticket Tiers within Venue Capacity Limits.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'create_venue' %}" class="btn btn-glass"><i class="bi bi-plus-circle me-1"></i> Add Venue</a>
+            <a href="{% url 'create_event' %}" class="btn btn-gradient"><i class="bi bi-calendar-plus me-1"></i> Create Event</a>
+        </div>
+    </div>
+
+    <!-- Venues Section -->
+    <div class="mb-5">
+        <h4 class="fw-bold text-light mb-3"><i class="bi bi-building me-2"></i> Venues ({{ venues.count }})</h4>
+        {% if venues %}
+            <div class="row g-3">
+                {% for venue in venues %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4">
+                            <h5 class="fw-bold text-light mb-1">{{ venue.name }}</h5>
+                            <div class="text-secondary small mb-3"><i class="bi bi-geo-alt me-1"></i> {{ venue.address }}, {{ venue.city }}</div>
+                            <div class="d-flex justify-content-between align-items-center bg-dark p-3 rounded-3 border border-secondary">
+                                <span class="text-secondary small">Max Physical Capacity:</span>
+                                <span class="badge bg-indigo-500-subtle text-indigo-400 border border-indigo-500-subtle fs-6" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">
+                                    {{ venue.capacity }} Seats
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="glass-card p-4 text-center">
+                <p class="text-secondary mb-2">No venues created yet. Create a venue before setting up events.</p>
+                <a href="{% url 'create_venue' %}" class="btn btn-glass btn-sm">Add Venue Now</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Events Section -->
+    <div>
+        <h4 class="fw-bold text-light mb-3"><i class="bi bi-calendar-event me-2"></i> My Events ({{ events.count }})</h4>
+        {% if events %}
+            <div class="d-flex flex-column gap-3">
+                {% for event in events %}
+                    <div class="glass-card p-4">
+                        <div class="row align-items-center g-3">
+                            <div class="col-lg-5">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <h4 class="fw-bold text-light mb-0">{{ event.title }}</h4>
+                                    <span class="badge bg-dark border border-secondary text-secondary">{{ event.status }}</span>
+                                </div>
+                                <div class="text-secondary small">
+                                    <i class="bi bi-geo-alt me-1"></i> {{ event.venue.name }} (Cap: {{ event.venue.capacity }})
+                                    <span class="mx-2">•</span>
+                                    <i class="bi bi-clock me-1"></i> {{ event.start_time|date:"M d, Y" }}
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <small class="text-secondary d-block mb-1">Venue Capacity Allocation:</small>
+                                {% with allocated=event.total_allocated_tickets %}
+                                    <div class="progress bg-dark border border-secondary mb-1" style="height: 12px;">
+                                        <div class="progress-bar {% if allocated > event.venue.capacity %}bg-danger{% else %}bg-gradient{% endif %}" 
+                                             role="progressbar" 
+                                             style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%; background: var(--primary-gradient);">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-secondary small">
+                                        <span>Allocated: {{ allocated }} / {{ event.venue.capacity }}</span>
+                                        <span>Available Cap: {{ event.venue.capacity|add:"-"|add:allocated }}</span>
+                                    </div>
+                                {% endwith %}
+                            </div>
+
+                            <div class="col-lg-3 text-lg-end">
+                                <a href="{% url 'add_ticket_tier' event.id %}" class="btn btn-glass btn-sm">
+                                    <i class="bi bi-plus-lg me-1"></i> Add Ticket Tier
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Tiers List -->
+                        {% if event.ticket_types.all %}
+                            <div class="mt-3 pt-3 border-top border-secondary-subtle">
+                                <small class="text-secondary fw-semibold d-block mb-2">Ticket Tiers:</small>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for tier in event.ticket_types.all %}
+                                        <span class="badge bg-dark border border-secondary text-light p-2 fw-medium">
+                                            {{ tier.name }}: {{ tier.quantity }} qty @ ${{ tier.price }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="glass-card p-5 text-center">
+                <i class="bi bi-calendar-plus text-secondary display-1 mb-3"></i>
+                <h5 class="text-light fw-bold">No Events Created Yet</h5>
+                <p class="text-secondary mb-3">Create your first event and allocate ticket tiers.</p>
+                <a href="{% url 'create_event' %}" class="btn btn-gradient">Create New Event</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

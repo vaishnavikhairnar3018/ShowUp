@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart & Checkout - ShowUp{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-light mb-1"><i class="bi bi-cart-check me-2"></i> Reserved Cart Lock</h2>
+            <p class="text-secondary mb-0">Complete your payment before your 10-minute reservation expires.</p>
+        </div>
+        <a href="{% url 'event_list' %}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-left me-1"></i> Continue Browsing</a>
+    </div>
+
+    {% if tickets %}
+        <div class="row g-4">
+            <!-- Items List -->
+            <div class="col-lg-8">
+                <form id="payment-form" method="post" action="{% url 'confirm_payment' %}">
+                    {% csrf_token %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for ticket in tickets %}
+                            <div class="glass-card p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" id="ticket-card-{{ ticket.id }}">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <input type="checkbox" name="ticket_ids" value="{{ ticket.id }}" checked class="form-check-input me-2">
+                                        <h5 class="fw-bold text-light mb-0">{{ ticket.ticket_type.event.title }}</h5>
+                                        <span class="badge bg-indigo-500-subtle text-indigo-400 border border-indigo-500-subtle px-2 py-1" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">
+                                            {{ ticket.ticket_type.name }}
+                                        </span>
+                                    </div>
+                                    <div class="text-secondary small ms-4">
+                                        <i class="bi bi-geo-alt me-1"></i> {{ ticket.ticket_type.event.venue.name }} ({{ ticket.ticket_type.event.venue.city }})
+                                        <span class="mx-2">•</span>
+                                        <i class="bi bi-calendar me-1"></i> {{ ticket.ticket_type.event.start_time|date:"M d, Y @ g:i A" }}
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3 ms-4 ms-md-0">
+                                    <div class="text-end">
+                                        <div class="fs-4 fw-extrabold text-light">${{ ticket.ticket_type.price }}</div>
+                                        <div class="timer-badge countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">
+                                            <i class="bi bi-stopwatch me-1"></i> <span class="timer-text">10:00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </form>
+            </div>
+
+            <!-- Checkout Summary Box -->
+            <div class="col-lg-4">
+                <div class="glass-card p-4 sticky-top" style="top: 100px;">
+                    <h4 class="fw-bold text-light mb-3">Order Summary</h4>
+                    <div class="d-flex justify-content-between text-secondary mb-2">
+                        <span>Items Reserved:</span>
+                        <span class="text-light fw-semibold">{{ tickets.count }} ticket(s)</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary mb-3 pb-3 border-bottom border-secondary-subtle">
+                        <span>Cart Lock Duration:</span>
+                        <span class="text-warning fw-semibold">10 Minutes</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between text-light fs-4 fw-extrabold mb-4">
+                        <span>Total Due:</span>
+                        <span style="color: #38bdf8;">${{ total_amount }}</span>
+                    </div>
+
+                    <button type="submit" form="payment-form" class="btn btn-gradient w-100 py-3 fw-bold fs-5 mb-3">
+                        <i class="bi bi-credit-card-fill me-2"></i> Confirm Payment
+                    </button>
+
+                    <form method="post" action="{% url 'cancel_reservation' %}">
+                        {% csrf_token %}
+                        {% for ticket in tickets %}
+                            <input type="hidden" name="ticket_ids" value="{{ ticket.id }}">
+                        {% endfor %}
+                        <button type="submit" class="btn btn-glass text-danger w-100 fw-semibold">
+                            Cancel Reservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-5">
+            <i class="bi bi-cart-x text-secondary display-1 mb-3"></i>
+            <h4 class="text-light fw-bold">Your Cart is Empty</h4>
+            <p class="text-secondary mb-4">No active ticket reservations found. Explore events to reserve seats!</p>
+            <a href="{% url 'event_list' %}" class="btn btn-gradient px-4 py-2">Explore Events</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const timers = document.querySelectorAll(".countdown-timer");
+        
+        function updateTimers() {
+            const now = new Date().getTime();
+            
+            timers.forEach(timer => {
+                const expiresIso = timer.getAttribute("data-expires");
+                const expiresTime = new Date(expiresIso).getTime();
+                const diff = expiresTime - now;
+                const textSpan = timer.querySelector(".timer-text");
+                
+                if (diff <= 0) {
+                    textSpan.textContent = "EXPIRED";
+                    timer.classList.remove("bg-danger-subtle");
+                    timer.classList.add("bg-secondary-subtle", "text-secondary");
+                    // Reload page on expiration to clear expired items
+                    setTimeout(() => window.location.reload(), 1500);
+                } else {
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                    textSpan.textContent = 
+                        (minutes < 10 ? "0" : "") + minutes + ":" + 
+                        (seconds < 10 ? "0" : "") + seconds;
+                }
+            });
+        }
+        
+        updateTimers();
+        setInterval(updateTimers, 1000);
+    });
+</script>
+{% endblock %}

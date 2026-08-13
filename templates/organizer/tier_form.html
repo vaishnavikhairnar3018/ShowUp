@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Ticket Tier - {{ event.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="glass-card p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <a href="{% url 'organizer_dashboard' %}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-left"></i></a>
+                    <h3 class="fw-bold text-light mb-0">Add Ticket Tier</h3>
+                </div>
+                <p class="text-secondary mb-4">Event: <strong class="text-light">{{ event.title }}</strong></p>
+
+                <!-- Venue Capacity Meter -->
+                <div class="p-3 rounded bg-dark border border-secondary mb-4">
+                    <div class="d-flex justify-content-between text-secondary small mb-1">
+                        <span>Venue Capacity ({{ event.venue.name }}):</span>
+                        <span class="text-light fw-bold">{{ event.venue.capacity }} Seats</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary small mb-1">
+                        <span>Currently Allocated:</span>
+                        <span class="text-info fw-bold">{{ current_allocated }} Seats</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary small">
+                        <span>Max Quantity Remaining for this Tier:</span>
+                        <span class="text-success fw-extrabold">{{ remaining_venue_cap }} Seats</span>
+                    </div>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger border-0 glass-card text-light mb-3">
+                            {% for error in form.non_field_errors %}
+                                <div><i class="bi bi-exclamation-triangle-fill me-1 text-danger"></i> {{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label text-light fw-medium">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text text-secondary">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-gradient w-100 py-3 mt-3">Add Ticket Tier</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

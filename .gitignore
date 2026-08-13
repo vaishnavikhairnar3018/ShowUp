@@ -8,3 +8,7 @@ __pycache__/
 
 # Environment variables / secrets
 .env
+
+# SQLite Database
+*.sqlite3
+db.sqlite3

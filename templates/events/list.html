@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Discover Events - ShowUp{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Section -->
+    <div class="glass-card p-5 mb-5 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.95) 100%);">
+        <h1 class="display-4 fw-extrabold text-light mb-3">Live Events & Dynamic Ticketing</h1>
+        <p class="lead text-secondary max-w-2xl mx-auto mb-4">Discover upcoming concerts, tech summits, and exclusive VIP experiences. Instant cart locking guarantees your seats.</p>
+        
+        <!-- Search & Filter Bar -->
+        <form method="get" class="row g-2 justify-content-center">
+            <div class="col-md-5">
+                <input type="text" name="q" value="{{ query }}" class="form-control form-control-lg bg-dark text-light border-secondary" placeholder="Search by event title...">
+            </div>
+            <div class="col-md-3">
+                <select name="city" class="form-select form-select-lg bg-dark text-light border-secondary">
+                    <option value="">All Cities</option>
+                    {% for city in cities %}
+                        <option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-gradient btn-lg w-100"><i class="bi bi-search me-1"></i> Filter</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Event Grid -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-light mb-0">Upcoming Events</h3>
+        <span class="text-secondary fw-medium">{{ events.count }} Event(s) Found</span>
+    </div>
+
+    {% if events %}
+        <div class="row g-4">
+            {% for event in events %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card h-100 d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-indigo-500-subtle text-indigo-400 border border-indigo-500-subtle px-3 py-2 rounded-pill fw-semibold" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">
+                                <i class="bi bi-geo-alt-fill me-1"></i> {{ event.venue.city }}
+                            </span>
+                            <small class="text-secondary fw-semibold">{{ event.start_time|date:"M d, Y" }}</small>
+                        </div>
+                        <h4 class="fw-bold text-light mb-2">{{ event.title }}</h4>
+                        <p class="text-secondary small mb-4 flex-grow-1">{{ event.description|truncatewords:20 }}</p>
+                        
+                        <div class="border-top border-secondary-subtle pt-3 mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary small"><i class="bi bi-building me-1"></i> {{ event.venue.name }}</span>
+                                <span class="badge bg-dark border border-secondary text-secondary">Cap: {{ event.venue.capacity }}</span>
+                            </div>
+                            <a href="{% url 'event_detail' event.id %}" class="btn btn-glass w-100 fw-semibold text-center">
+                                View Tiers & Reserve <i class="bi bi-arrow-right me-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-5">
+            <i class="bi bi-calendar-x text-secondary display-1 mb-3"></i>
+            <h4 class="text-light fw-bold">No Events Found</h4>
+            <p class="text-secondary mb-0">Try adjusting your search query or city filter.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
