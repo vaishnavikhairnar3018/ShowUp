@@ -1,72 +1,114 @@
 {% extends 'base.html' %}
 
-{% block title %}Discover Events - ShowUp{% endblock %}
+{% block title %}Explore Live Events & Concerts - ShowUp{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <!-- Hero Section -->
-    <div class="glass-card p-5 mb-5 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.95) 100%);">
-        <h1 class="display-4 fw-extrabold text-light mb-3">Live Events & Dynamic Ticketing</h1>
-        <p class="lead text-secondary max-w-2xl mx-auto mb-4">Discover upcoming concerts, tech summits, and exclusive VIP experiences. Instant cart locking guarantees your seats.</p>
+<!-- Hero Section -->
+<section class="relative w-full rounded-3xl overflow-hidden glass-card p-8 md:p-12 mb-12 border border-white/10">
+    <div class="relative z-10 flex flex-col gap-6 max-w-4xl">
+        <span class="bg-primary/20 text-primary border border-primary/50 px-4 py-1.5 rounded-full font-label-micro text-xs uppercase tracking-widest w-max flex items-center gap-2 shadow-[0_0_12px_rgba(255,23,68,0.4)]">
+            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Live Event Ticketing
+        </span>
         
+        <h1 class="font-display-hero text-display-hero-mobile md:text-display-hero uppercase text-stroke-outline leading-tight tracking-tight">
+            LIVE EVENTS &<br/>CONCERT TICKETING
+        </h1>
+        
+        <p class="font-body-lg text-text-secondary max-w-2xl">
+            Discover exclusive concerts, tech summits, and VIP live events. Guaranteed 10-minute cart locking & thread-safe capacity validation.
+        </p>
+
         <!-- Search & Filter Bar -->
-        <form method="get" class="row g-2 justify-content-center">
-            <div class="col-md-5">
-                <input type="text" name="q" value="{{ query }}" class="form-control form-control-lg bg-dark text-light border-secondary" placeholder="Search by event title...">
+        <form method="get" class="flex flex-col md:flex-row gap-3 mt-4">
+            <div class="relative flex-grow">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+                <input type="text" name="q" value="{{ query }}" placeholder="Search by event title..." class="w-full bg-surface-container-highest border border-white/10 text-white rounded-xl pl-12 pr-4 py-3.5 focus:border-primary focus:ring-1 focus:ring-primary font-body-md">
             </div>
-            <div class="col-md-3">
-                <select name="city" class="form-select form-select-lg bg-dark text-light border-secondary">
+            
+            <div class="relative w-full md:w-56">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">location_on</span>
+                <select name="city" class="w-full bg-surface-container-highest border border-white/10 text-white rounded-xl pl-12 pr-4 py-3.5 focus:border-primary focus:ring-1 focus:ring-primary font-body-md appearance-none">
                     <option value="">All Cities</option>
                     {% for city in cities %}
                         <option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-gradient btn-lg w-100"><i class="bi bi-search me-1"></i> Filter</button>
-            </div>
+
+            <button type="submit" class="bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider px-8 py-3.5 rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,23,68,0.4)]">
+                Filter Events
+            </button>
         </form>
     </div>
+</section>
 
-    <!-- Event Grid -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold text-light mb-0">Upcoming Events</h3>
-        <span class="text-secondary fw-medium">{{ events.count }} Event(s) Found</span>
+<!-- Diagonal Ribbon Divider -->
+<div class="relative h-12 w-full my-8 overflow-hidden flex items-center justify-center -mx-4 md:-mx-8">
+    <div class="absolute diagonal-ribbon-pattern py-2 shadow-xl z-0">
+        <p class="font-label-micro text-xs text-white font-bold uppercase tracking-widest">
+            • TICKETS SELLING FAST • PREPARE FOR IMPACT • SECURE YOUR SPOT • 10-MINUTE CART LOCK PROTECTION • TICKETS SELLING FAST • PREPARE FOR IMPACT
+        </p>
+    </div>
+</div>
+
+<!-- Events Grid -->
+<section class="mt-12">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="font-headline-section text-headline-section uppercase text-text-primary">Upcoming Events</h2>
+        <span class="font-label-micro text-xs text-text-secondary uppercase tracking-widest">{{ events.count }} Event(s) Available</span>
     </div>
 
     {% if events %}
-        <div class="row g-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
             {% for event in events %}
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card h-100 d-flex flex-column p-4">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <span class="badge bg-indigo-500-subtle text-indigo-400 border border-indigo-500-subtle px-3 py-2 rounded-pill fw-semibold" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">
-                                <i class="bi bi-geo-alt-fill me-1"></i> {{ event.venue.city }}
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-primary/50 transition-all duration-300">
+                    <div class="p-6">
+                        <!-- Top Badges -->
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded-full font-label-micro text-xs uppercase font-semibold flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">location_on</span> {{ event.venue.city }}
                             </span>
-                            <small class="text-secondary fw-semibold">{{ event.start_time|date:"M d, Y" }}</small>
+                            <span class="font-label-micro text-xs text-text-secondary font-semibold uppercase">
+                                {{ event.start_time|date:"M d, Y" }}
+                            </span>
                         </div>
-                        <h4 class="fw-bold text-light mb-2">{{ event.title }}</h4>
-                        <p class="text-secondary small mb-4 flex-grow-1">{{ event.description|truncatewords:20 }}</p>
+
+                        <h3 class="font-headline-section text-xl font-bold text-text-primary mb-2 group-hover:text-primary transition-colors">
+                            {{ event.title }}
+                        </h3>
                         
-                        <div class="border-top border-secondary-subtle pt-3 mt-auto">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="text-secondary small"><i class="bi bi-building me-1"></i> {{ event.venue.name }}</span>
-                                <span class="badge bg-dark border border-secondary text-secondary">Cap: {{ event.venue.capacity }}</span>
+                        <p class="font-body-md text-sm text-text-secondary mb-6 line-clamp-2">
+                            {{ event.description }}
+                        </p>
+                    </div>
+
+                    <div class="p-6 pt-0 mt-auto">
+                        <!-- Capacity Progress Bar -->
+                        <div class="glass-card rounded-xl p-3 mb-4 bg-surface-container-high/50">
+                            <div class="flex justify-between font-label-micro text-xs text-text-secondary mb-1.5">
+                                <span><span class="material-symbols-outlined text-xs align-middle">domain</span> {{ event.venue.name }}</span>
+                                <span class="text-white font-bold">Cap: {{ event.venue.capacity }} Seats</span>
                             </div>
-                            <a href="{% url 'event_detail' event.id %}" class="btn btn-glass w-100 fw-semibold text-center">
-                                View Tiers & Reserve <i class="bi bi-arrow-right me-1"></i>
-                            </a>
+                            {% with allocated=event.total_allocated_tickets %}
+                                <div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary progress-glow" style="width: {% if event.venue.capacity %}{% widthratio allocated event.venue.capacity 100 %}{% else %}0{% endif %}%;"></div>
+                                </div>
+                            {% endwith %}
                         </div>
+
+                        <a href="{% url 'event_detail' event.id %}" class="w-full bg-surface-container-highest hover:bg-primary text-white font-label-micro text-xs font-bold uppercase py-3 rounded-xl transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(255,23,68,0.5)]">
+                            View Tiers & Reserve <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
                     </div>
                 </div>
             {% endfor %}
         </div>
     {% else %}
-        <div class="glass-card p-5 text-center my-5">
-            <i class="bi bi-calendar-x text-secondary display-1 mb-3"></i>
-            <h4 class="text-light fw-bold">No Events Found</h4>
-            <p class="text-secondary mb-0">Try adjusting your search query or city filter.</p>
+        <div class="glass-card rounded-2xl p-12 text-center my-8">
+            <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">event_busy</span>
+            <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2">No Events Found</h3>
+            <p class="text-text-secondary">Try searching for a different keyword or filter by city.</p>
         </div>
     {% endif %}
-</div>
+</section>
 {% endblock %}

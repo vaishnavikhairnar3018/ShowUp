@@ -3,37 +3,43 @@
 {% block title %}Sign Up - ShowUp{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="glass-card p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <h2 class="fw-bold text-light">Create Your Account</h2>
-                    <p class="text-secondary">Join ShowUp as an Attendee or Event Organizer</p>
+<div class="max-w-lg mx-auto my-12">
+    <div class="glass-card rounded-2xl p-8 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+        <div class="text-center mb-8">
+            <h1 class="font-display-hero text-3xl text-stroke-outline uppercase tracking-wider mb-2">Create Account</h1>
+            <p class="font-body-md text-sm text-text-secondary">Join ShowUp as an Attendee or Event Organizer</p>
+        </div>
+
+        <form method="post" class="flex flex-col gap-5">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="flex flex-col gap-1.5">
+                    <label class="font-label-micro text-xs text-text-primary uppercase font-bold tracking-wider">{{ field.label }}</label>
+                    {% if field.name == 'role' %}
+                        <select name="{{ field.name }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                            {% for val, label in field.field.choices %}
+                                <option value="{{ val }}" class="bg-surface-container-highest text-white" {% if field.value == val %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    {% else %}
+                        <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    {% endif %}
+                    {% if field.help_text %}
+                        <span class="font-body-md text-xs text-text-secondary">{{ field.help_text }}</span>
+                    {% endif %}
+                    {% if field.errors %}
+                        <span class="text-red-400 font-body-md text-xs mt-1">{{ field.errors.0 }}</span>
+                    {% endif %}
                 </div>
+            {% endfor %}
 
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label class="form-label text-light fw-medium">{{ field.label }}</label>
-                            {{ field }}
-                            {% if field.help_text %}
-                                <div class="form-text text-secondary">{{ field.help_text }}</div>
-                            {% endif %}
-                            {% if field.errors %}
-                                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
+            <button type="submit" class="w-full bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider py-4 rounded-xl hover:opacity-90 transition shadow-[0_0_20px_rgba(255,23,68,0.4)] mt-2">
+                Create Account
+            </button>
+        </form>
 
-                    <button type="submit" class="btn btn-gradient w-100 py-3 mt-3">Create Account</button>
-                </form>
-
-                <div class="text-center mt-4">
-                    <p class="text-secondary mb-0">Already registered? <a href="{% url 'login' %}" class="fw-semibold text-decoration-none" style="color: #818cf8;">Log In</a></p>
-                </div>
-            </div>
+        <div class="text-center mt-6 pt-6 border-t border-white/10">
+            <p class="font-body-md text-sm text-text-secondary">Already registered? <a href="{% url 'login' %}" class="text-primary font-bold hover:underline">Log In</a></p>
         </div>
     </div>
 </div>

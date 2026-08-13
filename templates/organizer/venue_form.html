@@ -3,34 +3,34 @@
 {% block title %}Add Venue - ShowUp{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="glass-card p-4 p-md-5">
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <a href="{% url 'organizer_dashboard' %}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-left"></i></a>
-                    <h3 class="fw-bold text-light mb-0">Add New Venue</h3>
-                </div>
-
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label class="form-label text-light fw-medium">{{ field.label }}</label>
-                            {{ field }}
-                            {% if field.help_text %}
-                                <div class="form-text text-secondary">{{ field.help_text }}</div>
-                            {% endif %}
-                            {% if field.errors %}
-                                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-
-                    <button type="submit" class="btn btn-gradient w-100 py-3 mt-3">Save Venue</button>
-                </form>
-            </div>
+<div class="max-w-lg mx-auto my-12">
+    <div class="glass-card rounded-2xl p-8 md:p-10 border border-white/10 shadow-2xl">
+        <div class="flex items-center gap-3 mb-6">
+            <a href="{% url 'organizer_dashboard' %}" class="text-text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h1 class="font-display-hero text-2xl text-stroke-outline uppercase tracking-wider">Add New Venue</h1>
         </div>
+
+        <form method="post" class="flex flex-col gap-5">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="flex flex-col gap-1.5">
+                    <label class="font-label-micro text-xs text-text-primary uppercase font-bold tracking-wider">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}" placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    {% if field.help_text %}
+                        <span class="font-body-md text-xs text-text-secondary">{{ field.help_text }}</span>
+                    {% endif %}
+                    {% if field.errors %}
+                        <span class="text-red-400 font-body-md text-xs mt-1">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="w-full bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider py-4 rounded-xl hover:opacity-90 transition shadow-[0_0_20px_rgba(255,23,68,0.4)] mt-2">
+                Save Venue
+            </button>
+        </form>
     </div>
 </div>
 {% endblock %}

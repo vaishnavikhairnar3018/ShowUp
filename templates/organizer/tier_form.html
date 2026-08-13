@@ -3,60 +3,60 @@
 {% block title %}Add Ticket Tier - {{ event.title }}{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="glass-card p-4 p-md-5">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <a href="{% url 'organizer_dashboard' %}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-left"></i></a>
-                    <h3 class="fw-bold text-light mb-0">Add Ticket Tier</h3>
-                </div>
-                <p class="text-secondary mb-4">Event: <strong class="text-light">{{ event.title }}</strong></p>
+<div class="max-w-lg mx-auto my-12">
+    <div class="glass-card rounded-2xl p-8 md:p-10 border border-white/10 shadow-2xl">
+        <div class="flex items-center gap-3 mb-4">
+            <a href="{% url 'organizer_dashboard' %}" class="text-text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h1 class="font-display-hero text-2xl text-stroke-outline uppercase tracking-wider">Add Ticket Tier</h1>
+        </div>
+        <p class="font-body-md text-sm text-text-secondary mb-6">Event: <strong class="text-white font-bold">{{ event.title }}</strong></p>
 
-                <!-- Venue Capacity Meter -->
-                <div class="p-3 rounded bg-dark border border-secondary mb-4">
-                    <div class="d-flex justify-content-between text-secondary small mb-1">
-                        <span>Venue Capacity ({{ event.venue.name }}):</span>
-                        <span class="text-light fw-bold">{{ event.venue.capacity }} Seats</span>
-                    </div>
-                    <div class="d-flex justify-content-between text-secondary small mb-1">
-                        <span>Currently Allocated:</span>
-                        <span class="text-info fw-bold">{{ current_allocated }} Seats</span>
-                    </div>
-                    <div class="d-flex justify-content-between text-secondary small">
-                        <span>Max Quantity Remaining for this Tier:</span>
-                        <span class="text-success fw-extrabold">{{ remaining_venue_cap }} Seats</span>
-                    </div>
-                </div>
-
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    
-                    {% if form.non_field_errors %}
-                        <div class="alert alert-danger border-0 glass-card text-light mb-3">
-                            {% for error in form.non_field_errors %}
-                                <div><i class="bi bi-exclamation-triangle-fill me-1 text-danger"></i> {{ error }}</div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label class="form-label text-light fw-medium">{{ field.label }}</label>
-                            {{ field }}
-                            {% if field.help_text %}
-                                <div class="form-text text-secondary">{{ field.help_text }}</div>
-                            {% endif %}
-                            {% if field.errors %}
-                                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-
-                    <button type="submit" class="btn btn-gradient w-100 py-3 mt-3">Add Ticket Tier</button>
-                </form>
+        <!-- Capacity Utilization Gauge -->
+        <div class="glass-card rounded-xl p-4 bg-surface-container-highest/60 border border-white/10 mb-6 flex flex-col gap-2">
+            <div class="flex justify-between font-label-micro text-xs text-text-secondary">
+                <span>Venue Physical Capacity ({{ event.venue.name }}):</span>
+                <span class="text-white font-bold">{{ event.venue.capacity }} Seats</span>
+            </div>
+            <div class="flex justify-between font-label-micro text-xs text-text-secondary">
+                <span>Currently Allocated Across Tiers:</span>
+                <span class="text-primary font-bold">{{ current_allocated }} Seats</span>
+            </div>
+            <div class="flex justify-between font-label-micro text-xs text-text-secondary pt-2 border-t border-white/10">
+                <span>Remaining Capacity For This Tier:</span>
+                <span class="text-emerald-400 font-bold">{{ remaining_venue_cap }} Seats</span>
             </div>
         </div>
+
+        <form method="post" class="flex flex-col gap-5">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 font-body-md text-xs">
+                    {% for error in form.non_field_errors %}
+                        <div><span class="material-symbols-outlined text-xs align-middle">warning</span> {{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="flex flex-col gap-1.5">
+                    <label class="font-label-micro text-xs text-text-primary uppercase font-bold tracking-wider">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}" placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    {% if field.help_text %}
+                        <span class="font-body-md text-xs text-text-secondary">{{ field.help_text }}</span>
+                    {% endif %}
+                    {% if field.errors %}
+                        <span class="text-red-400 font-body-md text-xs mt-1">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="w-full bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider py-4 rounded-xl hover:opacity-90 transition shadow-[0_0_20px_rgba(255,23,68,0.4)] mt-2">
+                Add Ticket Tier
+            </button>
+        </form>
     </div>
 </div>
 {% endblock %}

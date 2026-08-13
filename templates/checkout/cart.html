@@ -1,75 +1,125 @@
 {% extends 'base.html' %}
 
-{% block title %}Cart & Checkout - ShowUp{% endblock %}
+{% block title %}Reserved Cart Lock - ShowUp{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold text-light mb-1"><i class="bi bi-cart-check me-2"></i> Reserved Cart Lock</h2>
-            <p class="text-secondary mb-0">Complete your payment before your 10-minute reservation expires.</p>
-        </div>
-        <a href="{% url 'event_list' %}" class="btn btn-glass btn-sm"><i class="bi bi-arrow-left me-1"></i> Continue Browsing</a>
+<!-- Page Header -->
+<header class="w-full mb-8 flex items-center justify-between pb-6 border-b border-white/10">
+    <div class="flex items-center gap-4">
+        <a href="{% url 'event_list' %}" class="text-text-secondary hover:text-primary transition-colors flex items-center">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 class="font-display-hero text-2xl md:text-3xl text-stroke-outline uppercase tracking-widest">Reserved Cart Lock</h1>
     </div>
+    
+    <div class="flex items-center gap-2 bg-surface-container-highest px-4 py-2 rounded-full border border-primary/20">
+        <div class="w-2.5 h-2.5 rounded-full bg-primary pulse-dot"></div>
+        <span class="font-label-micro text-xs text-primary font-bold uppercase tracking-wider">Lock Active</span>
+    </div>
+</header>
 
-    {% if tickets %}
-        <div class="row g-4">
-            <!-- Items List -->
-            <div class="col-lg-8">
-                <form id="payment-form" method="post" action="{% url 'confirm_payment' %}">
-                    {% csrf_token %}
-                    <div class="d-flex flex-column gap-3">
-                        {% for ticket in tickets %}
-                            <div class="glass-card p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" id="ticket-card-{{ ticket.id }}">
-                                <div>
-                                    <div class="d-flex align-items-center gap-2 mb-1">
-                                        <input type="checkbox" name="ticket_ids" value="{{ ticket.id }}" checked class="form-check-input me-2">
-                                        <h5 class="fw-bold text-light mb-0">{{ ticket.ticket_type.event.title }}</h5>
-                                        <span class="badge bg-indigo-500-subtle text-indigo-400 border border-indigo-500-subtle px-2 py-1" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">
-                                            {{ ticket.ticket_type.name }}
-                                        </span>
-                                    </div>
-                                    <div class="text-secondary small ms-4">
-                                        <i class="bi bi-geo-alt me-1"></i> {{ ticket.ticket_type.event.venue.name }} ({{ ticket.ticket_type.event.venue.city }})
-                                        <span class="mx-2">•</span>
-                                        <i class="bi bi-calendar me-1"></i> {{ ticket.ticket_type.event.start_time|date:"M d, Y @ g:i A" }}
-                                    </div>
-                                </div>
+{% if tickets %}
+    <!-- Timer Block -->
+    <section class="w-full max-w-3xl mx-auto mb-12">
+        <div class="glass-card border border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center relative overflow-hidden backdrop-blur-md shadow-2xl">
+            <div class="absolute inset-0 radial-spotlight opacity-50"></div>
+            <div class="relative z-10 flex flex-col items-center">
+                <p class="font-label-micro text-xs text-text-secondary mb-6 tracking-[0.2em] font-bold">TIME REMAINING TO COMPLETE PAYMENT</p>
+                <div class="flex items-center gap-4 text-primary">
+                    <div class="flex gap-2">
+                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
+                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="m1">0</span>
+                        </div>
+                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
+                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="m2">9</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
+                        <div class="w-2 h-2 rounded-full bg-primary pulse-dot"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
+                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="s1">5</span>
+                        </div>
+                        <div class="w-16 h-20 md:w-20 md:h-24 bg-surface-container-highest border border-primary/30 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,23,68,0.2)]">
+                            <span class="font-label-numeric text-3xl md:text-5xl font-bold" id="s2">9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex w-full justify-between mt-4 font-label-micro text-xs text-text-secondary px-6 font-semibold">
+                    <span>MINUTES</span>
+                    <span>SECONDS</span>
+                </div>
+            </div>
+            
+            <!-- Progress Drain Bar -->
+            <div class="absolute bottom-0 left-0 w-full h-1.5 bg-surface-container-lowest">
+                <div class="h-full bg-primary timer-drain shadow-[0_0_10px_#FF1744]"></div>
+            </div>
+        </div>
+    </section>
 
-                                <div class="d-flex align-items-center gap-3 ms-4 ms-md-0">
-                                    <div class="text-end">
-                                        <div class="fs-4 fw-extrabold text-light">₹{{ ticket.ticket_type.price }}</div>
-                                        <div class="timer-badge countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">
-                                            <i class="bi bi-stopwatch me-1"></i> <span class="timer-text">10:00</span>
-                                        </div>
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <!-- Cart Items Column -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+            <h2 class="font-headline-section text-xl font-bold mb-2 text-text-primary uppercase">Your Reserved Tickets</h2>
+            
+            <form id="payment-form" method="post" action="{% url 'confirm_payment' %}">
+                {% csrf_token %}
+                <div class="flex flex-col gap-4">
+                    {% for ticket in tickets %}
+                        <div class="glass-card rounded-xl p-5 flex gap-6 relative group hover:border-white/20 transition-all items-center">
+                            <input type="checkbox" name="ticket_ids" value="{{ ticket.id }}" checked class="form-checkbox text-primary rounded bg-surface-container-highest border-white/20 w-5 h-5">
+                            
+                            <div class="w-20 h-20 rounded-lg bg-surface-container-highest overflow-hidden shrink-0 relative">
+                                <img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWlp5fhK20JwV6kjA3bI_R2iwAlyw-XXuFg92c95LPinSWFDABOoHNV9YWZkn7dQHgMJtfI5_GYL-SI7sADj1ERKegbJ0CxV7-EwiNDxNaLrRj6E8H38rrHjJOCu_04AZ5v_7LP2pe8GpvEtkWSCNTVnMQExGIL2sXTYjExd4rvEFHTciV3TIJbVxQT298prPwlWKeZMXicP5ewzkr6459Y-rox33o4qZp_Dg407Dr_TPJ74zj2PPYg" alt="Concert Ticket">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                            </div>
+                            
+                            <div class="flex flex-col justify-center flex-grow">
+                                <h3 class="font-bold text-lg text-text-primary mb-1">{{ ticket.ticket_type.event.title }}</h3>
+                                <p class="font-body-md text-xs text-text-secondary mb-2">{{ ticket.ticket_type.name }} • {{ ticket.ticket_type.event.venue.name }}</p>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-label-numeric text-lg font-bold text-primary">₹{{ ticket.ticket_type.price }}</span>
+                                    <div class="px-2.5 py-0.5 rounded border border-primary/30 flex items-center gap-1 bg-primary/10">
+                                        <span class="material-symbols-outlined text-xs text-primary">timer</span>
+                                        <span class="font-label-micro text-xs text-primary font-bold countdown-timer" data-expires="{{ ticket.expires_at|date:'c' }}">09:59</span>
                                     </div>
                                 </div>
                             </div>
-                        {% endfor %}
-                    </div>
-                </form>
-            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </form>
+        </div>
 
-            <!-- Checkout Summary Box -->
-            <div class="col-lg-4">
-                <div class="glass-card p-4 sticky-top" style="top: 100px;">
-                    <h4 class="fw-bold text-light mb-3">Order Summary</h4>
-                    <div class="d-flex justify-content-between text-secondary mb-2">
-                        <span>Items Reserved:</span>
-                        <span class="text-light fw-semibold">{{ tickets.count }} ticket(s)</span>
-                    </div>
-                    <div class="d-flex justify-content-between text-secondary mb-3 pb-3 border-bottom border-secondary-subtle">
-                        <span>Cart Lock Duration:</span>
-                        <span class="text-warning fw-semibold">10 Minutes</span>
-                    </div>
+        <!-- Order Summary Sidebar -->
+        <div class="lg:col-span-5 relative">
+            <div class="sticky top-28 glass-card rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col gap-6 border border-white/10">
+                <div class="border-b border-white/10 pb-4">
+                    <h3 class="font-headline-section text-lg font-bold mb-2 uppercase tracking-wide">Order Summary</h3>
+                    <p class="font-body-md text-sm text-text-secondary flex justify-between">Items Reserved <span>{{ tickets.count }} Ticket(s)</span></p>
+                    <p class="font-body-md text-sm text-text-secondary flex justify-between mt-1">Hold Duration <span class="text-primary font-bold">10 Minutes Lock</span></p>
+                </div>
 
-                    <div class="d-flex justify-content-between text-light fs-4 fw-extrabold mb-4">
-                        <span>Total Due:</span>
-                        <span style="color: #38bdf8;">₹{{ total_amount }}</span>
+                <div class="flex flex-col gap-3 font-body-md text-sm text-text-secondary">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span class="font-label-numeric text-white">₹{{ total_amount }}</span>
                     </div>
+                </div>
 
-                    <button type="submit" form="payment-form" class="btn btn-gradient w-100 py-3 fw-bold fs-5 mb-3">
-                        <i class="bi bi-credit-card-fill me-2"></i> Confirm Payment
+                <div class="border-t border-white/10 pt-4 flex justify-between items-end">
+                    <span class="font-bold text-base uppercase text-text-primary">Total</span>
+                    <span class="font-label-numeric text-3xl font-bold text-primary">₹{{ total_amount }}</span>
+                </div>
+
+                <div class="flex flex-col gap-3 mt-2">
+                    <button type="submit" form="payment-form" class="w-full bg-gradient-to-r from-primary to-purple-600 hover:opacity-90 text-white font-bold uppercase tracking-wider py-4 rounded-xl flex items-center justify-center gap-2 transition-all transform hover:scale-[1.01] active:scale-95 shadow-[0_0_20px_rgba(255,23,68,0.4)]">
+                        Confirm Payment
+                        <span class="material-symbols-outlined text-lg">lock</span>
                     </button>
 
                     <form method="post" action="{% url 'cancel_reservation' %}">
@@ -77,50 +127,65 @@
                         {% for ticket in tickets %}
                             <input type="hidden" name="ticket_ids" value="{{ ticket.id }}">
                         {% endfor %}
-                        <button type="submit" class="btn btn-glass text-danger w-100 fw-semibold">
+                        <button type="submit" class="w-full border border-primary/20 text-text-secondary hover:text-red-400 hover:border-red-400/50 font-label-micro text-xs uppercase py-3 rounded-xl transition-colors">
                             Cancel Reservation
                         </button>
                     </form>
                 </div>
+
+                <p class="font-label-micro text-xs text-text-secondary text-center opacity-70">
+                    If payment is not completed within the 10-minute hold limit, reserved tickets will be released to the public.
+                </p>
             </div>
         </div>
-    {% else %}
-        <div class="glass-card p-5 text-center my-5">
-            <i class="bi bi-cart-x text-secondary display-1 mb-3"></i>
-            <h4 class="text-light fw-bold">Your Cart is Empty</h4>
-            <p class="text-secondary mb-4">No active ticket reservations found. Explore events to reserve seats!</p>
-            <a href="{% url 'event_list' %}" class="btn btn-gradient px-4 py-2">Explore Events</a>
-        </div>
-    {% endif %}
-</div>
+    </div>
+{% else %}
+    <div class="glass-card rounded-2xl p-12 text-center my-8">
+        <span class="material-symbols-outlined text-text-secondary text-6xl mb-4">remove_shopping_cart</span>
+        <h3 class="font-headline-section text-2xl text-text-primary font-bold mb-2">Your Cart is Empty</h3>
+        <p class="text-text-secondary mb-6">No active ticket reservations found. Browse events to lock your seats!</p>
+        <a href="{% url 'event_list' %}" class="bg-primary text-white font-label-micro text-xs font-bold uppercase px-6 py-3 rounded-xl hover:bg-red-600 transition shadow-[0_0_15px_rgba(255,23,68,0.4)]">
+            Explore Events
+        </a>
+    </div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const timers = document.querySelectorAll(".countdown-timer");
-        
+        const firstExpires = document.querySelector(".countdown-timer")?.getAttribute("data-expires");
+        const m1 = document.getElementById("m1");
+        const m2 = document.getElementById("m2");
+        const s1 = document.getElementById("s1");
+        const s2 = document.getElementById("s2");
+
         function updateTimers() {
             const now = new Date().getTime();
             
-            timers.forEach(timer => {
+            document.querySelectorAll(".countdown-timer").forEach(timer => {
                 const expiresIso = timer.getAttribute("data-expires");
                 const expiresTime = new Date(expiresIso).getTime();
                 const diff = expiresTime - now;
-                const textSpan = timer.querySelector(".timer-text");
                 
                 if (diff <= 0) {
-                    textSpan.textContent = "EXPIRED";
-                    timer.classList.remove("bg-danger-subtle");
-                    timer.classList.add("bg-secondary-subtle", "text-secondary");
-                    // Reload page on expiration to clear expired items
+                    timer.textContent = "EXPIRED";
                     setTimeout(() => window.location.reload(), 1500);
                 } else {
                     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
                     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                    textSpan.textContent = 
-                        (minutes < 10 ? "0" : "") + minutes + ":" + 
-                        (seconds < 10 ? "0" : "") + seconds;
+                    
+                    const mStr = minutes.toString().padStart(2, '0');
+                    const sStr = seconds.toString().padStart(2, '0');
+                    
+                    timer.textContent = mStr + ":" + sStr;
+
+                    if (m1 && m2 && s1 && s2) {
+                        m1.innerText = mStr[0];
+                        m2.innerText = mStr[1];
+                        s1.innerText = sStr[0];
+                        s2.innerText = sStr[1];
+                    }
                 }
             });
         }

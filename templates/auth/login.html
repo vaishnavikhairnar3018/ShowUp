@@ -3,34 +3,32 @@
 {% block title %}Log In - ShowUp{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="glass-card p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <h2 class="fw-bold text-light">Welcome Back</h2>
-                    <p class="text-secondary">Log in to manage your tickets and events</p>
+<div class="max-w-md mx-auto my-12">
+    <div class="glass-card rounded-2xl p-8 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+        <div class="text-center mb-8">
+            <h1 class="font-display-hero text-3xl text-stroke-outline uppercase tracking-wider mb-2">Welcome Back</h1>
+            <p class="font-body-md text-sm text-text-secondary">Log in to manage your tickets and events</p>
+        </div>
+
+        <form method="post" class="flex flex-col gap-5">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="flex flex-col gap-1.5">
+                    <label class="font-label-micro text-xs text-text-primary uppercase font-bold tracking-wider">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    {% if field.errors %}
+                        <span class="text-red-400 font-body-md text-xs mt-1">{{ field.errors.0 }}</span>
+                    {% endif %}
                 </div>
+            {% endfor %}
 
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label class="form-label text-light fw-medium">{{ field.label }}</label>
-                            {{ field }}
-                            {% if field.errors %}
-                                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
+            <button type="submit" class="w-full bg-gradient-to-r from-primary to-purple-600 text-white font-bold uppercase tracking-wider py-4 rounded-xl hover:opacity-90 transition shadow-[0_0_20px_rgba(255,23,68,0.4)] mt-2">
+                Log In
+            </button>
+        </form>
 
-                    <button type="submit" class="btn btn-gradient w-100 py-3 mt-3">Log In</button>
-                </form>
-
-                <div class="text-center mt-4">
-                    <p class="text-secondary mb-0">Don't have an account? <a href="{% url 'register' %}" class="text-indigo-400 fw-semibold text-decoration-none" style="color: #818cf8;">Sign Up</a></p>
-                </div>
-            </div>
+        <div class="text-center mt-6 pt-6 border-t border-white/10">
+            <p class="font-body-md text-sm text-text-secondary">Don't have an account? <a href="{% url 'register' %}" class="text-primary font-bold hover:underline">Sign Up</a></p>
         </div>
     </div>
 </div>
