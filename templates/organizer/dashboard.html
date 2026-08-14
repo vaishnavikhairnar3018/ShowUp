@@ -62,7 +62,7 @@
                         <div class="lg:col-span-5">
                             <div class="flex items-center gap-2 mb-1">
                                 <h3 class="font-headline-section text-xl font-bold text-white">{{ event.title }}</h3>
-                                <span class="bg-surface-container-highest text-text-secondary text-[11px] px-2.5 py-0.5 rounded font-label-micro uppercase font-bold">{{ event.status }}</span>
+                                <span class="bg-surface-container-highest text-text-secondary text-[11px] px-2.5 py-0.5 rounded font-label-micro uppercase font-bold">{{ event.get_status_display }}</span>
                             </div>
                             <p class="font-body-md text-xs text-text-secondary flex items-center gap-2">
                                 <span><span class="material-symbols-outlined text-xs">domain</span> {{ event.venue.name }} (Cap: {{ event.venue.capacity }})</span>
@@ -82,7 +82,7 @@
                                 </div>
                                 <div class="flex justify-between font-label-micro text-xs text-text-secondary">
                                     <span>Allocated: {{ allocated }} / {{ event.venue.capacity }} Seats</span>
-                                    <span class="text-success-glow font-bold">Available Cap: {{ event.venue.capacity|add:"-"|add:allocated }}</span>
+                                    <span class="text-success-glow font-bold">Available Cap: {{ event.get_remaining_capacity }}</span>
                                 </div>
                             {% endwith %}
                         </div>

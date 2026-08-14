@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.db.models import Sum
+from django.db.models import Sum, Min
 
 
 class User(AbstractUser):
@@ -58,6 +58,16 @@ class Event(models.Model):
     def total_allocated_tickets(self):
         result = self.ticket_types.aggregate(total=Sum("quantity"))["total"]
         return result or 0
+
+    def get_remaining_capacity(self):
+        allocated = self.total_allocated_tickets()
+        if self.venue:
+            return max(0, self.venue.capacity - allocated)
+        return 0
+
+    def get_min_price(self):
+        result = self.ticket_types.aggregate(min_price=Min("price"))["min_price"]
+        return result
 
     def clean(self):
         super().clean()

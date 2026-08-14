@@ -29,6 +29,9 @@ def reserve_tickets(user, ticket_type_id, quantity=1, hold_minutes=10):
     Thread-safe reservation of tickets using select_for_update().
     Enforces 10-minute cart lock and prevents overselling.
     """
+    if quantity < 1:
+        raise ValidationError("Quantity must be at least 1.")
+        
     now = timezone.now()
     
     # Acquire pessimistic lock on the TicketType row

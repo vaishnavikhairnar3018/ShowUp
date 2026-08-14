@@ -25,6 +25,8 @@
                         </select>
                     {% elif field.name == 'description' %}
                         <textarea name="{{ field.name }}" rows="4" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">{{ field.value|default:'' }}</textarea>
+                    {% elif field.name == 'start_time' or field.name == 'end_time' %}
+                        <input type="datetime-local" name="{{ field.name }}" value="{{ field.value|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
                     {% else %}
                         <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}" class="bg-surface-container-highest border border-white/10 text-white rounded-xl px-4 py-3 font-body-md focus:border-primary focus:ring-1 focus:ring-primary">
                     {% endif %}

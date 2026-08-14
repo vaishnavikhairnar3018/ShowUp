@@ -1,3 +1,4 @@
+from functools import wraps
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
@@ -13,6 +14,7 @@ from .services import reserve_tickets, confirm_payment, cancel_tickets, release_
 def organizer_required(view_func):
     """Decorator ensuring user is logged in and is an Organizer."""
     @login_required
+    @wraps(view_func)
     def _wrapped(request, *args, **kwargs):
         if not request.user.is_organizer:
             messages.error(request, "Access restricted to Event Organizers.")

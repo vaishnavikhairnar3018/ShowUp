@@ -164,3 +164,70 @@ class ShowUpTicketingTests(TestCase):
         # Should redirect back to event detail with error message
         self.assertRedirects(response, f'/events/{self.event.id}/')
         self.assertEqual(Ticket.objects.count(), 0)
+
+    def test_cancel_tickets(self):
+        """Test cancelling active reservations."""
+        tier = TicketType.objects.create(
+            event=self.event,
+            name='Cancel Test',
+            price=30.00,
+            quantity=5
+        )
+        tickets = reserve_tickets(self.attendee, tier.id, quantity=2)
+        from .services import cancel_tickets
+        count = cancel_tickets(self.attendee, [t.id for t in tickets])
+        self.assertEqual(count, 2)
+        self.assertEqual(tier.get_available_quantity(), 5)
+
+    def test_confirm_payment_expired_ticket(self):
+        """Test that confirming payment on an expired ticket raises ValidationError."""
+        tier = TicketType.objects.create(
+            event=self.event,
+            name='Expired Payment Test',
+            price=50.00,
+            quantity=5
+        )
+        tickets = reserve_tickets(self.attendee, tier.id, quantity=1)
+        ticket = tickets[0]
+        Ticket.objects.filter(pk=ticket.id).update(expires_at=timezone.now() - timedelta(minutes=1))
+        
+        with self.assertRaises(ValidationError):
+            confirm_payment(self.attendee, [ticket.id])
+
+    def test_event_end_time_before_start_time_validation(self):
+        """Test that Event.clean() raises ValidationError if end_time <= start_time."""
+        invalid_event = Event(
+            organizer=self.organizer,
+            venue=self.venue,
+            title='Invalid Time Event',
+            description='Test',
+            start_time=timezone.now() + timedelta(days=2),
+            end_time=timezone.now() + timedelta(days=1),
+            status=Event.Status.PUBLISHED
+        )
+        with self.assertRaises(ValidationError):
+            invalid_event.full_clean()
+
+    def test_reserve_tickets_invalid_quantity(self):
+        """Test reserving tickets with invalid quantity < 1 raises ValidationError."""
+        tier = TicketType.objects.create(
+            event=self.event,
+            name='Quantity Test',
+            price=20.00,
+            quantity=5
+        )
+        with self.assertRaises(ValidationError):
+            reserve_tickets(self.attendee, tier.id, quantity=0)
+
+    def test_organizer_dashboard_access(self):
+        """Test organizer dashboard authorization."""
+        # Attendee should be denied access and redirected
+        self.client.force_login(self.attendee)
+        response = self.client.get('/organizer/')
+        self.assertRedirects(response, '/')
+
+        # Organizer should be allowed access
+        self.client.force_login(self.organizer)
+        response = self.client.get('/organizer/')
+        self.assertEqual(response.status_code, 200)
+

@@ -194,7 +194,11 @@
 
                             <!-- Price & Urgency Notice -->
                             <div class="flex justify-between items-center mb-3">
-                                <span class="font-label-numeric text-base font-bold text-white">Starting ₹999</span>
+                                <span class="font-label-numeric text-base font-bold text-white">
+                                    {% with min_p=event.get_min_price %}
+                                        {% if min_p %}Starting ₹{{ min_p }}{% else %}Free Entry{% endif %}
+                                    {% endwith %}
+                                </span>
                                 <span class="font-label-micro text-[11px] text-amber-400 font-bold flex items-center gap-1">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400 pulse-dot"></span> Selling Fast
                                 </span>

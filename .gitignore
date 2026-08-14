@@ -12,3 +12,12 @@ __pycache__/
 # SQLite Database
 *.sqlite3
 db.sqlite3
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Stitch temp files
+stitch_showup_ticketing_design_system/
+
