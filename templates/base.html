@@ -198,19 +198,19 @@
     </nav>
 
     <!-- Flash Messages Container -->
-    <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter mt-6">
-        {% if messages %}
+    {% if messages %}
+        <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter mt-4">
             {% for message in messages %}
                 <div class="glass-card p-4 mb-4 flex items-center gap-3 border-l-4 {% if message.tags == 'error' %}border-l-neon-crimson text-red-300{% else %}border-l-success-glow text-green-300{% endif %}">
                     <span class="material-symbols-outlined">{% if message.tags == 'error' %}warning{% else %}check_circle{% endif %}</span>
                     <div class="flex-grow font-body-md text-sm">{{ message }}</div>
                 </div>
             {% endfor %}
-        {% endif %}
-    </div>
+        </div>
+    {% endif %}
 
     <!-- Main Content Canvas -->
-    <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-8">
+    <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-3 pb-8">
         {% block content %}{% endblock %}
     </main>
 
