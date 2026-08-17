@@ -1,11 +1,11 @@
 from functools import wraps
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.db import transaction
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from .models import Venue, Event, TicketType, Ticket
 from .forms import UserRegisterForm, UserLoginForm, VenueForm, EventForm, TicketTypeForm
@@ -47,7 +47,9 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f"Welcome back, {user.username}!")
-            next_url = request.GET.get('next', 'event_list')
+            next_url = request.GET.get('next') or request.POST.get('next')
+            if not next_url or not url_has_allowed_host_and_scheme(url=next_url, allowed_hosts={request.get_host()}):
+                next_url = 'event_list'
             return redirect(next_url)
     else:
         form = UserLoginForm()
@@ -126,7 +128,7 @@ def reserve_tickets_view(request, tier_id):
         )
         return redirect('cart_checkout')
     except (ValidationError, ValueError) as e:
-        msg = e.message if hasattr(e, 'message') else str(e)
+        msg = ", ".join(e.messages) if isinstance(e, ValidationError) and hasattr(e, 'messages') else str(e)
         messages.error(request, msg)
         return redirect('event_detail', event_id=ticket_type.event.id)
 
@@ -161,11 +163,13 @@ def confirm_payment_view(request):
             return redirect('cart_checkout')
             
         try:
-            paid_tickets = confirm_payment(request.user, [int(tid) for tid in ticket_ids])
+            int_ids = [int(tid) for tid in ticket_ids]
+            paid_tickets = confirm_payment(request.user, int_ids)
             messages.success(request, f"Payment confirmed! You have successfully purchased {len(paid_tickets)} ticket(s).")
             return redirect('my_tickets')
-        except ValidationError as e:
-            messages.error(request, str(e))
+        except (ValidationError, ValueError) as e:
+            msg = ", ".join(e.messages) if isinstance(e, ValidationError) and hasattr(e, 'messages') else "Invalid ticket selection."
+            messages.error(request, msg)
             return redirect('cart_checkout')
             
     return redirect('cart_checkout')
@@ -176,8 +180,12 @@ def cancel_reservation_view(request):
     if request.method == 'POST':
         ticket_ids = request.POST.getlist('ticket_ids')
         if ticket_ids:
-            count = cancel_tickets(request.user, [int(tid) for tid in ticket_ids])
-            messages.info(request, f"Cancelled {count} reservation(s).")
+            try:
+                int_ids = [int(tid) for tid in ticket_ids]
+                count = cancel_tickets(request.user, int_ids)
+                messages.info(request, f"Cancelled {count} reservation(s).")
+            except ValueError:
+                messages.error(request, "Invalid ticket selection.")
     return redirect('cart_checkout')
 
 

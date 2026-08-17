@@ -231,3 +231,30 @@ class ShowUpTicketingTests(TestCase):
         response = self.client.get('/organizer/')
         self.assertEqual(response.status_code, 200)
 
+    def test_login_prevents_open_redirect(self):
+        """Test that login view validates the 'next' parameter to prevent Open Redirects."""
+        self.client.post('/login/', {
+            'username': 'att_user',
+            'password': 'password123',
+            'next': 'https://malicious-external-site.com'
+        })
+        # Should redirect to default 'event_list' ('/') instead of external site
+        response = self.client.post('/login/?next=https://malicious-external-site.com', {
+            'username': 'att_user',
+            'password': 'password123'
+        })
+        self.assertRedirects(response, '/')
+
+    def test_confirm_payment_invalid_ticket_id_format(self):
+        """Test that posting non-integer ticket IDs to confirm_payment does not cause HTTP 500."""
+        self.client.force_login(self.attendee)
+        response = self.client.post('/cart/pay/', {'ticket_ids': ['invalid_id']})
+        self.assertRedirects(response, '/cart/')
+
+    def test_cancel_reservation_invalid_ticket_id_format(self):
+        """Test that posting non-integer ticket IDs to cancel_reservation does not cause HTTP 500."""
+        self.client.force_login(self.attendee)
+        response = self.client.post('/cart/cancel/', {'ticket_ids': ['invalid_id']})
+        self.assertRedirects(response, '/cart/')
+
+
